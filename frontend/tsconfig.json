@@ -10,7 +10,10 @@
     "noEmit": true,
     "isolatedModules": true,
     "resolveJsonModule": true,
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "paths": {
+      "pdf-lib": ["./node_modules/pdf-lib"]
+    }
   },
   "include": ["src"]
 }
