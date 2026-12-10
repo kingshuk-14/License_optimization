@@ -1,0 +1,1209 @@
+{
+ "extractionDate": "2026-11-30",
+ "windowStart": "2025-12-01",
+ "seed": 20261130,
+ "roleSpecs": [
+  {
+   "name": "Z_FI_AP_CLERK",
+   "text": "Accounts Payable Clerk",
+   "module": "FI",
+   "entries": [
+    "FB60",
+    "F-53",
+    "FBL1N",
+    "FK03",
+    "FB03"
+   ]
+  },
+  {
+   "name": "Z_FI_AR_CLERK",
+   "text": "Accounts Receivable Clerk",
+   "module": "FI",
+   "entries": [
+    "FB70",
+    "FB03",
+    "FBL3N"
+   ]
+  },
+  {
+   "name": "Z_FI_GL_ACCOUNTANT",
+   "text": "General Ledger Accountant",
+   "module": "FI",
+   "entries": [
+    "FB50",
+    "FS00",
+    "FBL3N",
+    "FB03",
+    "F110"
+   ]
+  },
+  {
+   "name": "Z_FI_DISPLAY",
+   "text": "FI Display (all company codes)",
+   "module": "FI",
+   "entries": [
+    "FB03",
+    "FBL1N",
+    "FBL3N",
+    "FK03"
+   ],
+   "tcodeOverride": [
+    [
+     "FB01",
+     "FB99"
+    ],
+    [
+     "FBL1N",
+     ""
+    ],
+    [
+     "FBL3N",
+     ""
+    ],
+    [
+     "FK03",
+     ""
+    ]
+   ],
+   "fieldOverride": {
+    "F_BKPF_BUK|ACTVT": [
+     [
+      "*",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Z_FI_PAYMENT_APPROVER",
+   "text": "Bank Payment Approver (Fiori)",
+   "module": "FI",
+   "entries": [
+    "FAP_APPROVEBANKPAYMENTS_SRV",
+    "FB03"
+   ]
+  },
+  {
+   "name": "Z_FI_ASSET_ACCT",
+   "text": "Asset Accountant",
+   "module": "FI",
+   "entries": [
+    "AS01",
+    "AJAB",
+    "FB03"
+   ]
+  },
+  {
+   "name": "Z_FI_VENDOR_MASTER",
+   "text": "Vendor Master Data Steward",
+   "module": "FI",
+   "entries": [
+    "XK01",
+    "FK03"
+   ]
+  },
+  {
+   "name": "Z_CO_CONTROLLER",
+   "text": "Cost Controller",
+   "module": "CO",
+   "entries": [
+    "KS01",
+    "CK11N",
+    "KP06",
+    "KSB1",
+    "S_ALR_87013611"
+   ]
+  },
+  {
+   "name": "Z_CO_PLANNER",
+   "text": "Cost Center Planner",
+   "module": "CO",
+   "entries": [
+    "KP06",
+    "KSB1"
+   ]
+  },
+  {
+   "name": "Z_CO_REPORTING",
+   "text": "CO Reporting",
+   "module": "CO",
+   "entries": [
+    "KSB1",
+    "S_ALR_87013611"
+   ],
+   "fieldOverride": {
+    "K_CSKS|ACTVT": [
+     [
+      "01",
+      "03"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Z_MM_BUYER",
+   "text": "Purchasing Buyer",
+   "module": "MM",
+   "entries": [
+    "ME21N",
+    "ME22N",
+    "ME23N",
+    "ME2N",
+    "MM_PUR_PO_MAINT_V2_SRV"
+   ]
+  },
+  {
+   "name": "Z_MM_PO_APPROVER",
+   "text": "PO / PR Release Approver",
+   "module": "MM",
+   "entries": [
+    "ME29N",
+    "ME54N",
+    "ME23N"
+   ],
+   "fieldOverride": {
+    "M_BEST_BSA|ACTVT": [
+     [
+      "01",
+      ""
+     ],
+     [
+      "02",
+      ""
+     ],
+     [
+      "03",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Z_MM_MATERIAL_MASTER",
+   "text": "Material Master Maintenance",
+   "module": "MM",
+   "entries": [
+    "MM01",
+    "MM02",
+    "MM03"
+   ]
+  },
+  {
+   "name": "Z_MM_GOODS_RECEIPT",
+   "text": "Goods Receipt Clerk",
+   "module": "MM",
+   "entries": [
+    "MIGO",
+    "MB52",
+    "ME23N"
+   ]
+  },
+  {
+   "name": "Z_MM_INVENTORY",
+   "text": "Inventory Counter",
+   "module": "MM",
+   "entries": [
+    "MI04",
+    "MB52",
+    "MM03"
+   ]
+  },
+  {
+   "name": "Z_MM_DISPLAY",
+   "text": "MM Display",
+   "module": "MM",
+   "entries": [
+    "ME23N",
+    "ME2N",
+    "MM03",
+    "MB52"
+   ],
+   "fieldOverride": {
+    "M_BEST_BSA|ACTVT": [
+     [
+      "*",
+      ""
+     ]
+    ],
+    "M_MATE_STA|ACTVT": [
+     [
+      "01",
+      "03"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Z_SD_ORDER_ENTRY",
+   "text": "Sales Order Entry",
+   "module": "SD",
+   "entries": [
+    "VA01",
+    "VA02",
+    "VA03",
+    "VA05"
+   ]
+  },
+  {
+   "name": "Z_SD_BILLING",
+   "text": "Billing Clerk",
+   "module": "SD",
+   "entries": [
+    "VF01",
+    "VF03",
+    "VA03"
+   ]
+  },
+  {
+   "name": "Z_SD_PRICING",
+   "text": "Pricing Analyst",
+   "module": "SD",
+   "entries": [
+    "VK11",
+    "VA03"
+   ]
+  },
+  {
+   "name": "Z_SD_SHIPPING",
+   "text": "Shipping Specialist",
+   "module": "SD",
+   "entries": [
+    "VL01N",
+    "VL02N",
+    "VA03"
+   ]
+  },
+  {
+   "name": "Z_SD_CREDIT_MGMT",
+   "text": "Credit Manager",
+   "module": "SD",
+   "entries": [
+    "FD32",
+    "VA03",
+    "VA05"
+   ]
+  },
+  {
+   "name": "Z_SD_DISPLAY",
+   "text": "SD Display",
+   "module": "SD",
+   "entries": [
+    "VA03",
+    "VA05",
+    "VF03"
+   ],
+   "tcodeOverride": [
+    [
+     "VA0*",
+     ""
+    ],
+    [
+     "VF03",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Z_PP_PLANNER",
+   "text": "Production Planner",
+   "module": "PP",
+   "entries": [
+    "MD01",
+    "MD04",
+    "CO01",
+    "CO02",
+    "CO03"
+   ]
+  },
+  {
+   "name": "Z_PP_SHOPFLOOR",
+   "text": "Shop Floor Confirmation",
+   "module": "PP",
+   "entries": [
+    "CO11N",
+    "CO03"
+   ]
+  },
+  {
+   "name": "Z_PP_BOM_ENGINEER",
+   "text": "BOM Engineer",
+   "module": "PP",
+   "entries": [
+    "CS01",
+    "CS03"
+   ]
+  },
+  {
+   "name": "Z_PP_DISPLAY",
+   "text": "PP Display",
+   "module": "PP",
+   "entries": [
+    "CO03",
+    "MD04",
+    "CS03"
+   ],
+   "fieldOverride": {
+    "C_AFKO_AWK|ACTVT": [
+     [
+      "*",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Z_WM_SUPERVISOR",
+   "text": "Warehouse Supervisor",
+   "module": "WM",
+   "entries": [
+    "LT01",
+    "LT10",
+    "LX03",
+    "LS24"
+   ]
+  },
+  {
+   "name": "Z_WM_OPERATOR",
+   "text": "Warehouse Operator",
+   "module": "WM",
+   "entries": [
+    "LT03",
+    "LT12",
+    "LI11N",
+    "LS24"
+   ]
+  },
+  {
+   "name": "Z_WM_DISPLAY",
+   "text": "WM Display",
+   "module": "WM",
+   "entries": [
+    "LX03",
+    "LS24"
+   ],
+   "fieldOverride": {
+    "L_TCODE|TCD": [
+     [
+      "L*",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Z_HR_ADMIN",
+   "text": "HR Administrator",
+   "module": "HR",
+   "entries": [
+    "PA30",
+    "PA40",
+    "PA20"
+   ]
+  },
+  {
+   "name": "Z_HR_PAYROLL",
+   "text": "Payroll Administrator",
+   "module": "HR",
+   "entries": [
+    "PC00_M99_CALC",
+    "PA20"
+   ]
+  },
+  {
+   "name": "Z_HR_TIME_ADMIN",
+   "text": "Time Administrator",
+   "module": "HR",
+   "entries": [
+    "CAT2",
+    "PT60",
+    "PA20"
+   ]
+  },
+  {
+   "name": "Z_HR_MANAGER",
+   "text": "Line Manager (MSS)",
+   "module": "HR",
+   "entries": [
+    "HCMFAB_APPROVE_LEAVE_SRV"
+   ],
+   "fieldOverride": {
+    "P_ORGIN|AUTHC": [
+     [
+      "M",
+      ""
+     ],
+     [
+      "W",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Z_ESS_EMPLOYEE",
+   "text": "Employee Self-Service",
+   "module": "HR",
+   "entries": [
+    "HCMFAB_LEAVE_REQUEST_SRV",
+    "HCMFAB_MYPAYSTUBS_SRV",
+    "HCMFAB_TIMESHEET_SRV"
+   ]
+  },
+  {
+   "name": "Z_BC_DEVELOPER",
+   "text": "ABAP Developer",
+   "module": "BC",
+   "entries": [
+    "SE38",
+    "SE80",
+    "SE11",
+    "SE37",
+    "ST22",
+    "SM37"
+   ]
+  },
+  {
+   "name": "Z_BC_BASIS_ADMIN",
+   "text": "Basis Administrator",
+   "module": "BC",
+   "entries": [
+    "SU01",
+    "STMS",
+    "SM37",
+    "ST22"
+   ]
+  },
+  {
+   "name": "Z_BC_JOB_MONITOR",
+   "text": "Batch Job Monitor",
+   "module": "BC",
+   "entries": [
+    "SM37",
+    "ST22"
+   ],
+   "extra": [
+    [
+     "S_DEVELOP",
+     "ACTVT",
+     "*",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Z_BW_REPORTING",
+   "text": "BW Query Consumer",
+   "module": "BW",
+   "entries": [
+    "RSRT"
+   ]
+  }
+ ],
+ "composites": [
+  {
+   "name": "ZC_FI_FULL_ACCOUNTANT",
+   "text": "Composite: Full Accountant",
+   "module": "FI",
+   "children": [
+    "Z_FI_AP_CLERK",
+    "Z_FI_AR_CLERK",
+    "Z_FI_GL_ACCOUNTANT"
+   ]
+  },
+  {
+   "name": "ZC_MM_PURCHASING_LEAD",
+   "text": "Composite: Purchasing Lead",
+   "module": "MM",
+   "children": [
+    "Z_MM_BUYER",
+    "Z_MM_PO_APPROVER",
+    "Z_MM_MATERIAL_MASTER"
+   ]
+  },
+  {
+   "name": "ZC_SD_SALES_REP",
+   "text": "Composite: Sales Representative",
+   "module": "SD",
+   "children": [
+    "Z_SD_ORDER_ENTRY",
+    "Z_SD_SHIPPING",
+    "Z_SD_DISPLAY"
+   ]
+  },
+  {
+   "name": "ZC_PP_PRODUCTION_LEAD",
+   "text": "Composite: Production Lead",
+   "module": "PP",
+   "children": [
+    "Z_PP_PLANNER",
+    "Z_PP_SHOPFLOOR",
+    "Z_PP_BOM_ENGINEER"
+   ]
+  },
+  {
+   "name": "ZC_WM_WAREHOUSE_LEAD",
+   "text": "Composite: Warehouse Lead",
+   "module": "WM",
+   "children": [
+    "Z_WM_SUPERVISOR",
+    "Z_WM_OPERATOR"
+   ]
+  },
+  {
+   "name": "ZC_HR_BUSINESS_PARTNER",
+   "text": "Composite: HR Business Partner",
+   "module": "HR",
+   "children": [
+    "Z_HR_ADMIN",
+    "Z_HR_TIME_ADMIN",
+    "Z_HR_MANAGER"
+   ]
+  },
+  {
+   "name": "ZC_SUPPLY_CHAIN_ANALYST",
+   "text": "Composite: Supply Chain Analyst",
+   "module": "MM",
+   "children": [
+    "Z_MM_DISPLAY",
+    "Z_SD_DISPLAY",
+    "Z_PP_DISPLAY"
+   ]
+  }
+ ],
+ "departments": [
+  {
+   "name": "Finance",
+   "module": "FI",
+   "count": 150,
+   "bundles": [
+    [
+     0.32,
+     [
+      "Z_FI_AP_CLERK"
+     ]
+    ],
+    [
+     0.2,
+     [
+      "Z_FI_AR_CLERK"
+     ]
+    ],
+    [
+     0.12,
+     [
+      "Z_FI_GL_ACCOUNTANT",
+      "Z_FI_PAYMENT_APPROVER"
+     ]
+    ],
+    [
+     0.12,
+     [
+      "ZC_FI_FULL_ACCOUNTANT"
+     ]
+    ],
+    [
+     0.14,
+     [
+      "Z_FI_DISPLAY"
+     ]
+    ],
+    [
+     0.05,
+     [
+      "Z_FI_ASSET_ACCT",
+      "Z_FI_DISPLAY"
+     ]
+    ],
+    [
+     0.05,
+     [
+      "Z_FI_VENDOR_MASTER",
+      "Z_FI_AP_CLERK"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Controlling",
+   "module": "CO",
+   "count": 50,
+   "bundles": [
+    [
+     0.35,
+     [
+      "Z_CO_CONTROLLER"
+     ]
+    ],
+    [
+     0.3,
+     [
+      "Z_CO_PLANNER",
+      "Z_CO_REPORTING"
+     ]
+    ],
+    [
+     0.35,
+     [
+      "Z_CO_REPORTING",
+      "Z_FI_DISPLAY"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Procurement",
+   "module": "MM",
+   "count": 160,
+   "bundles": [
+    [
+     0.38,
+     [
+      "Z_MM_BUYER",
+      "Z_MM_DISPLAY"
+     ]
+    ],
+    [
+     0.14,
+     [
+      "ZC_MM_PURCHASING_LEAD"
+     ]
+    ],
+    [
+     0.16,
+     [
+      "Z_MM_PO_APPROVER"
+     ]
+    ],
+    [
+     0.12,
+     [
+      "Z_MM_MATERIAL_MASTER",
+      "Z_MM_DISPLAY"
+     ]
+    ],
+    [
+     0.2,
+     [
+      "Z_MM_DISPLAY"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Sales",
+   "module": "SD",
+   "count": 200,
+   "bundles": [
+    [
+     0.32,
+     [
+      "ZC_SD_SALES_REP"
+     ]
+    ],
+    [
+     0.2,
+     [
+      "Z_SD_ORDER_ENTRY",
+      "Z_SD_DISPLAY"
+     ]
+    ],
+    [
+     0.12,
+     [
+      "Z_SD_BILLING",
+      "Z_SD_DISPLAY"
+     ]
+    ],
+    [
+     0.06,
+     [
+      "Z_SD_PRICING"
+     ]
+    ],
+    [
+     0.06,
+     [
+      "Z_SD_CREDIT_MGMT"
+     ]
+    ],
+    [
+     0.24,
+     [
+      "Z_SD_DISPLAY"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Production",
+   "module": "PP",
+   "count": 180,
+   "bundles": [
+    [
+     0.2,
+     [
+      "Z_PP_PLANNER"
+     ]
+    ],
+    [
+     0.1,
+     [
+      "ZC_PP_PRODUCTION_LEAD"
+     ]
+    ],
+    [
+     0.4,
+     [
+      "Z_PP_SHOPFLOOR",
+      "Z_PP_DISPLAY"
+     ]
+    ],
+    [
+     0.08,
+     [
+      "Z_PP_BOM_ENGINEER"
+     ]
+    ],
+    [
+     0.22,
+     [
+      "Z_PP_DISPLAY"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Warehouse",
+   "module": "WM",
+   "count": 170,
+   "bundles": [
+    [
+     0.15,
+     [
+      "Z_WM_SUPERVISOR"
+     ]
+    ],
+    [
+     0.08,
+     [
+      "ZC_WM_WAREHOUSE_LEAD"
+     ]
+    ],
+    [
+     0.45,
+     [
+      "Z_WM_OPERATOR",
+      "Z_MM_GOODS_RECEIPT"
+     ]
+    ],
+    [
+     0.12,
+     [
+      "Z_MM_INVENTORY",
+      "Z_WM_DISPLAY"
+     ]
+    ],
+    [
+     0.2,
+     [
+      "Z_WM_DISPLAY"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Human Resources",
+   "module": "HR",
+   "count": 60,
+   "bundles": [
+    [
+     0.35,
+     [
+      "Z_HR_ADMIN"
+     ]
+    ],
+    [
+     0.15,
+     [
+      "Z_HR_PAYROLL"
+     ]
+    ],
+    [
+     0.25,
+     [
+      "Z_HR_TIME_ADMIN"
+     ]
+    ],
+    [
+     0.25,
+     [
+      "ZC_HR_BUSINESS_PARTNER"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "IT",
+   "module": "BC",
+   "count": 50,
+   "bundles": [
+    [
+     0.5,
+     [
+      "Z_BC_DEVELOPER"
+     ]
+    ],
+    [
+     0.2,
+     [
+      "Z_BC_BASIS_ADMIN"
+     ]
+    ],
+    [
+     0.3,
+     [
+      "Z_BC_JOB_MONITOR"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Supply Chain Mgmt",
+   "module": "MM",
+   "count": 80,
+   "bundles": [
+    [
+     0.6,
+     [
+      "ZC_SUPPLY_CHAIN_ANALYST"
+     ]
+    ],
+    [
+     0.25,
+     [
+      "ZC_SUPPLY_CHAIN_ANALYST",
+      "Z_HR_MANAGER"
+     ]
+    ],
+    [
+     0.15,
+     [
+      "Z_MM_DISPLAY",
+      "Z_HR_MANAGER"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Corporate Services",
+   "module": "HR",
+   "count": 100,
+   "bundles": [
+    [
+     0.8,
+     [
+      "Z_ESS_EMPLOYEE"
+     ]
+    ],
+    [
+     0.2,
+     [
+      "Z_ESS_EMPLOYEE",
+      "Z_HR_MANAGER"
+     ]
+    ]
+   ]
+  }
+ ],
+ "firstNames": [
+  "James",
+  "Mary",
+  "John",
+  "Patricia",
+  "Robert",
+  "Jennifer",
+  "Michael",
+  "Linda",
+  "David",
+  "Elizabeth",
+  "William",
+  "Barbara",
+  "Richard",
+  "Susan",
+  "Joseph",
+  "Jessica",
+  "Thomas",
+  "Sarah",
+  "Carlos",
+  "Karen",
+  "Daniel",
+  "Lisa",
+  "Matthew",
+  "Nancy",
+  "Anthony",
+  "Sandra",
+  "Mark",
+  "Ashley",
+  "Priya",
+  "Kimberly",
+  "Hiroshi",
+  "Emily",
+  "Lukas",
+  "Sofia",
+  "Ahmed",
+  "Mia",
+  "Wei",
+  "Olga",
+  "Raj",
+  "Elena",
+  "Kofi",
+  "Anna",
+  "Diego",
+  "Fatima",
+  "Sven",
+  "Ingrid",
+  "Mateo",
+  "Chloe",
+  "Arjun",
+  "Yuki"
+ ],
+ "lastNames": [
+  "Smith",
+  "Johnson",
+  "Williams",
+  "Brown",
+  "Jones",
+  "Garcia",
+  "Miller",
+  "Davis",
+  "Rodriguez",
+  "Martinez",
+  "Hernandez",
+  "Lopez",
+  "Gonzalez",
+  "Wilson",
+  "Anderson",
+  "Thomas",
+  "Taylor",
+  "Moore",
+  "Jackson",
+  "Martin",
+  "Lee",
+  "Perez",
+  "Thompson",
+  "White",
+  "Harris",
+  "Sanchez",
+  "Clark",
+  "Ramirez",
+  "Lewis",
+  "Robinson",
+  "Walker",
+  "Young",
+  "Allen",
+  "King",
+  "Wright",
+  "Scott",
+  "Torres",
+  "Nguyen",
+  "Hill",
+  "Flores",
+  "Mueller",
+  "Schmidt",
+  "Tanaka",
+  "Patel",
+  "Kowalski",
+  "Novak",
+  "Rossi",
+  "Dubois",
+  "Larsen",
+  "Okafor"
+ ],
+ "org": {
+  "FI": [
+   [
+    "F_BKPF_BUK",
+    "BUKRS",
+    "1000",
+    "1999"
+   ]
+  ],
+  "CO": [
+   [
+    "K_CSKS",
+    "KOKRS",
+    "1000",
+    ""
+   ]
+  ],
+  "MM": [
+   [
+    "M_BEST_EKO",
+    "EKORG",
+    "1000",
+    "1100"
+   ],
+   [
+    "M_MSEG_WWA",
+    "WERKS",
+    "1000",
+    "1999"
+   ]
+  ],
+  "SD": [
+   [
+    "V_VBAK_VKO",
+    "VKORG",
+    "1000",
+    "1200"
+   ]
+  ],
+  "PP": [
+   [
+    "C_AFKO_AWK",
+    "WERKS",
+    "1000",
+    "1999"
+   ]
+  ],
+  "WM": [
+   [
+    "L_LGNUM",
+    "LGNUM",
+    "100",
+    "199"
+   ]
+  ],
+  "HR": [
+   [
+    "P_ORGIN",
+    "PERSA",
+    "1000",
+    "1999"
+   ]
+  ],
+  "BC": [],
+  "BW": [
+   [
+    "S_RS_COMP",
+    "RSINFOAREA",
+    "*",
+    ""
+   ]
+  ]
+ },
+ "interfaces": [
+  {
+   "user": "SFDC_RFC",
+   "ustyp": "B",
+   "sid": "PRD_ECC",
+   "partner": "Salesforce Sales Cloud",
+   "pid": "SFDC01",
+   "origin": "NON_SAP_3RD_PARTY"
+  },
+  {
+   "user": "SHOPIFY_API",
+   "ustyp": "C",
+   "sid": "PRD_ECC",
+   "partner": "Shopify Plus Storefront",
+   "pid": "SHOP01",
+   "origin": "NON_SAP_3RD_PARTY"
+  },
+  {
+   "user": "MES_OPCENTER",
+   "ustyp": "B",
+   "sid": "PRD_ECC",
+   "partner": "Siemens Opcenter MES",
+   "pid": "MES01",
+   "origin": "NON_SAP_3RD_PARTY"
+  },
+  {
+   "user": "LIMS_LABWARE",
+   "ustyp": "B",
+   "sid": "PRD_ECC",
+   "partner": "LabWare LIMS",
+   "pid": "LIMS01",
+   "origin": "NON_SAP_3RD_PARTY"
+  },
+  {
+   "user": "SNOW_INT",
+   "ustyp": "C",
+   "sid": "PRD_ECC",
+   "partner": "ServiceNow ITSM/FSM",
+   "pid": "SNOW01",
+   "origin": "NON_SAP_3RD_PARTY"
+  },
+  {
+   "user": "WORKDAY_TIME",
+   "ustyp": "C",
+   "sid": "PRD_ECC",
+   "partner": "Workday Time Tracking",
+   "pid": "WDAY01",
+   "origin": "NON_SAP_3RD_PARTY"
+  },
+  {
+   "user": "EDI_VAN",
+   "ustyp": "B",
+   "sid": "PRD_ECC",
+   "partner": "OpenText EDI VAN",
+   "pid": "EDIVAN01",
+   "origin": "NON_SAP_3RD_PARTY"
+  },
+  {
+   "user": "UIPATH_BOT01",
+   "ustyp": "S",
+   "sid": "PRD_ECC",
+   "partner": "UiPath AP Invoice Bot",
+   "pid": "RPA01",
+   "origin": "UNATTENDED_RPA"
+  },
+  {
+   "user": "ARIBA_COMM",
+   "ustyp": "C",
+   "sid": "PRD_ECC",
+   "partner": "SAP Ariba Buying",
+   "pid": "ARIBA01",
+   "origin": "LICENSED_SAP_APP"
+  },
+  {
+   "user": "SF_EC_INT",
+   "ustyp": "C",
+   "sid": "PRD_ECC",
+   "partner": "SAP SuccessFactors EC",
+   "pid": "SFSF01",
+   "origin": "LICENSED_SAP_APP"
+  },
+  {
+   "user": "CONCUR_INT",
+   "ustyp": "C",
+   "sid": "PRD_ECC",
+   "partner": "SAP Concur Expense",
+   "pid": "CNQR01",
+   "origin": "LICENSED_SAP_APP"
+  },
+  {
+   "user": "BATCH_FI_JOBS",
+   "ustyp": "B",
+   "sid": "PRD_ECC",
+   "partner": "Internal SM36 Batch Scheduler",
+   "pid": "BATCH",
+   "origin": "INTERNAL_BATCH"
+  },
+  {
+   "user": "PI_SHARED_RFC",
+   "ustyp": "B",
+   "sid": "PRD_ECC",
+   "partner": "SAP PO Middleware (shared: Ariba + Coupa + Legacy WMS)",
+   "pid": "PIPO01",
+   "origin": "MIXED"
+  },
+  {
+   "user": "BW_EXTRACT",
+   "ustyp": "B",
+   "sid": "PRD_BW",
+   "partner": "BW Extraction (read-only)",
+   "pid": "BWEXT",
+   "origin": "INTERNAL_BATCH"
+  }
+ ]
+}

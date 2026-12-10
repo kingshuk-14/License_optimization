@@ -1,0 +1,1533 @@
+{
+ "version": "RLS-SDG2024-2026.4",
+ "rules": [
+  {
+   "authObject": "A_PERI_BUK",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "AJAB: A_PERI_BUK-ACTVT=01"
+  },
+  {
+   "authObject": "A_PERI_BUK",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "A_PERI_BUK display activity"
+  },
+  {
+   "authObject": "A_PERI_BUK",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "A_PERI_BUK delete activity"
+  },
+  {
+   "authObject": "A_S_ANLKL",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "AS01: A_S_ANLKL-ACTVT=01"
+  },
+  {
+   "authObject": "A_S_ANLKL",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "A_S_ANLKL display activity"
+  },
+  {
+   "authObject": "A_S_ANLKL",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "A_S_ANLKL delete activity"
+  },
+  {
+   "authObject": "C_AFKO_AWK",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "CO01: C_AFKO_AWK-ACTVT=01"
+  },
+  {
+   "authObject": "C_AFKO_AWK",
+   "authField": "ACTVT",
+   "valLow": "02",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "CO02: C_AFKO_AWK-ACTVT=02"
+  },
+  {
+   "authObject": "C_AFKO_AWK",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "CO03: C_AFKO_AWK-ACTVT=03"
+  },
+  {
+   "authObject": "C_AFKO_AWK",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "C_AFKO_AWK delete activity"
+  },
+  {
+   "authObject": "C_AFRU_AWK",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "CO11N: C_AFRU_AWK-ACTVT=01"
+  },
+  {
+   "authObject": "C_AFRU_AWK",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "C_AFRU_AWK display activity"
+  },
+  {
+   "authObject": "C_AFRU_AWK",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "C_AFRU_AWK delete activity"
+  },
+  {
+   "authObject": "C_STUE_BER",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "CS01: C_STUE_BER-ACTVT=01"
+  },
+  {
+   "authObject": "C_STUE_BER",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "CS03: C_STUE_BER-ACTVT=03"
+  },
+  {
+   "authObject": "C_STUE_BER",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "C_STUE_BER delete activity"
+  },
+  {
+   "authObject": "F_BKPF_BUK",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "FB50: F_BKPF_BUK-ACTVT=01"
+  },
+  {
+   "authObject": "F_BKPF_BUK",
+   "authField": "ACTVT",
+   "valLow": "02",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "FB02: F_BKPF_BUK-ACTVT=02"
+  },
+  {
+   "authObject": "F_BKPF_BUK",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "FB03: F_BKPF_BUK-ACTVT=03"
+  },
+  {
+   "authObject": "F_BKPF_BUK",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "F_BKPF_BUK delete activity"
+  },
+  {
+   "authObject": "F_BKPF_KOA",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "FB60: F_BKPF_KOA-ACTVT=01"
+  },
+  {
+   "authObject": "F_BKPF_KOA",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "F_BKPF_KOA display activity"
+  },
+  {
+   "authObject": "F_BKPF_KOA",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "F_BKPF_KOA delete activity"
+  },
+  {
+   "authObject": "F_KNKA_MAN",
+   "authField": "ACTVT",
+   "valLow": "02",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "FD32: F_KNKA_MAN-ACTVT=02"
+  },
+  {
+   "authObject": "F_KNKA_MAN",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "F_KNKA_MAN display activity"
+  },
+  {
+   "authObject": "F_KNKA_MAN",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "F_KNKA_MAN delete activity"
+  },
+  {
+   "authObject": "F_LFA1_BUK",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "XK01: F_LFA1_BUK-ACTVT=01"
+  },
+  {
+   "authObject": "F_LFA1_BUK",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "FK03: F_LFA1_BUK-ACTVT=03"
+  },
+  {
+   "authObject": "F_LFA1_BUK",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "F_LFA1_BUK delete activity"
+  },
+  {
+   "authObject": "F_PAYRQ",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "F_PAYRQ display activity"
+  },
+  {
+   "authObject": "F_PAYRQ",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "F_PAYRQ delete activity"
+  },
+  {
+   "authObject": "F_PAYRQ",
+   "authField": "ACTVT",
+   "valLow": "43",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "FAP_APPROVEBANKPAYMENTS_SRV: F_PAYRQ-ACTVT=43"
+  },
+  {
+   "authObject": "F_REGU_BUK",
+   "authField": "FBTCH",
+   "valLow": "21",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "F110: F_REGU_BUK-FBTCH=21"
+  },
+  {
+   "authObject": "F_SKA1_BUK",
+   "authField": "ACTVT",
+   "valLow": "02",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "FS00: F_SKA1_BUK-ACTVT=02"
+  },
+  {
+   "authObject": "F_SKA1_BUK",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "F_SKA1_BUK display activity"
+  },
+  {
+   "authObject": "F_SKA1_BUK",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "F_SKA1_BUK delete activity"
+  },
+  {
+   "authObject": "K_CSKS_PLA",
+   "authField": "ACTVT",
+   "valLow": "02",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "KP06: K_CSKS_PLA-ACTVT=02"
+  },
+  {
+   "authObject": "K_CSKS_PLA",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "K_CSKS_PLA display activity"
+  },
+  {
+   "authObject": "K_CSKS_PLA",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "K_CSKS_PLA delete activity"
+  },
+  {
+   "authObject": "K_CSKS",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "KS01: K_CSKS-ACTVT=01"
+  },
+  {
+   "authObject": "K_CSKS",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "KSB1: K_CSKS-ACTVT=03"
+  },
+  {
+   "authObject": "K_CSKS",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "K_CSKS delete activity"
+  },
+  {
+   "authObject": "K_KEKO",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "CK11N: K_KEKO-ACTVT=01"
+  },
+  {
+   "authObject": "K_KEKO",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "K_KEKO display activity"
+  },
+  {
+   "authObject": "K_KEKO",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "K_KEKO delete activity"
+  },
+  {
+   "authObject": "L_TCODE",
+   "authField": "TCD",
+   "valLow": "LI11N",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "LI11N: L_TCODE-TCD=LI11N"
+  },
+  {
+   "authObject": "L_TCODE",
+   "authField": "TCD",
+   "valLow": "LS24",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "LS24: L_TCODE-TCD=LS24"
+  },
+  {
+   "authObject": "L_TCODE",
+   "authField": "TCD",
+   "valLow": "LT01",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "LT01: L_TCODE-TCD=LT01"
+  },
+  {
+   "authObject": "L_TCODE",
+   "authField": "TCD",
+   "valLow": "LT03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "LT03: L_TCODE-TCD=LT03"
+  },
+  {
+   "authObject": "L_TCODE",
+   "authField": "TCD",
+   "valLow": "LT10",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "LT10: L_TCODE-TCD=LT10"
+  },
+  {
+   "authObject": "L_TCODE",
+   "authField": "TCD",
+   "valLow": "LT12",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "LT12: L_TCODE-TCD=LT12"
+  },
+  {
+   "authObject": "L_TCODE",
+   "authField": "TCD",
+   "valLow": "LX03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "LX03: L_TCODE-TCD=LX03"
+  },
+  {
+   "authObject": "M_BEST_BSA",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "ME21N: M_BEST_BSA-ACTVT=01"
+  },
+  {
+   "authObject": "M_BEST_BSA",
+   "authField": "ACTVT",
+   "valLow": "02",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "ME22N: M_BEST_BSA-ACTVT=02"
+  },
+  {
+   "authObject": "M_BEST_BSA",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "ME23N: M_BEST_BSA-ACTVT=03"
+  },
+  {
+   "authObject": "M_BEST_BSA",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "M_BEST_BSA delete activity"
+  },
+  {
+   "authObject": "M_EINK_FRG",
+   "authField": "FRGCO",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "ME29N: M_EINK_FRG-FRGCO=01"
+  },
+  {
+   "authObject": "M_ISEG_WIB",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "MI04: M_ISEG_WIB-ACTVT=01"
+  },
+  {
+   "authObject": "M_ISEG_WIB",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "M_ISEG_WIB display activity"
+  },
+  {
+   "authObject": "M_ISEG_WIB",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "M_ISEG_WIB delete activity"
+  },
+  {
+   "authObject": "M_MATE_STA",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "MM01: M_MATE_STA-ACTVT=01"
+  },
+  {
+   "authObject": "M_MATE_STA",
+   "authField": "ACTVT",
+   "valLow": "02",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "MM02: M_MATE_STA-ACTVT=02"
+  },
+  {
+   "authObject": "M_MATE_STA",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "MM03: M_MATE_STA-ACTVT=03"
+  },
+  {
+   "authObject": "M_MATE_STA",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "M_MATE_STA delete activity"
+  },
+  {
+   "authObject": "M_MSEG_BWA",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "MIGO: M_MSEG_BWA-ACTVT=01"
+  },
+  {
+   "authObject": "M_MSEG_BWA",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "M_MSEG_BWA display activity"
+  },
+  {
+   "authObject": "M_MSEG_BWA",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "M_MSEG_BWA delete activity"
+  },
+  {
+   "authObject": "M_MSEG_LGO",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "MB52: M_MSEG_LGO-ACTVT=03"
+  },
+  {
+   "authObject": "M_MSEG_LGO",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "M_MSEG_LGO delete activity"
+  },
+  {
+   "authObject": "M_MTDI_ORG",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "MD01: M_MTDI_ORG-ACTVT=01"
+  },
+  {
+   "authObject": "M_MTDI_ORG",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "MD04: M_MTDI_ORG-ACTVT=03"
+  },
+  {
+   "authObject": "M_MTDI_ORG",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "M_MTDI_ORG delete activity"
+  },
+  {
+   "authObject": "P_ORGIN",
+   "authField": "AUTHC",
+   "valLow": "M",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "HCMFAB_APPROVE_LEAVE_SRV: P_ORGIN-AUTHC=M"
+  },
+  {
+   "authObject": "P_ORGIN",
+   "authField": "AUTHC",
+   "valLow": "R",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "PA20: P_ORGIN-AUTHC=R"
+  },
+  {
+   "authObject": "P_ORGIN",
+   "authField": "AUTHC",
+   "valLow": "W",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "PA30: P_ORGIN-AUTHC=W"
+  },
+  {
+   "authObject": "P_PCLX",
+   "authField": "AUTHC",
+   "valLow": "U",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "PC00_M99_CALC: P_PCLX-AUTHC=U"
+  },
+  {
+   "authObject": "P_PERNR",
+   "authField": "AUTHC",
+   "valLow": "E",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "HCMFAB_TIMESHEET_SRV: P_PERNR-AUTHC=E"
+  },
+  {
+   "authObject": "P_PERNR",
+   "authField": "AUTHC",
+   "valLow": "R",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "HCMFAB_MYPAYSTUBS_SRV: P_PERNR-AUTHC=R"
+  },
+  {
+   "authObject": "P_PERNR",
+   "authField": "AUTHC",
+   "valLow": "W",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "HCMFAB_LEAVE_REQUEST_SRV: P_PERNR-AUTHC=W"
+  },
+  {
+   "authObject": "P_TCODE",
+   "authField": "TCD",
+   "valLow": "CAT2",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "CAT2: P_TCODE-TCD=CAT2"
+  },
+  {
+   "authObject": "P_TCODE",
+   "authField": "TCD",
+   "valLow": "PT60",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "PT60: P_TCODE-TCD=PT60"
+  },
+  {
+   "authObject": "S_ADMI_FCD",
+   "authField": "S_ADMI_FCD",
+   "valLow": "ST0R",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "ST22: S_ADMI_FCD-S_ADMI_FCD=ST0R"
+  },
+  {
+   "authObject": "S_BTCH_JOB",
+   "authField": "JOBACTION",
+   "valLow": "LIST",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "SM37: S_BTCH_JOB-JOBACTION=LIST"
+  },
+  {
+   "authObject": "S_CTS_ADMI",
+   "authField": "CTS_ADMFCT",
+   "valLow": "TABL",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "STMS: S_CTS_ADMI-CTS_ADMFCT=TABL"
+  },
+  {
+   "authObject": "S_DEVELOP",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "DEVELOPER",
+   "description": "Create repository objects"
+  },
+  {
+   "authObject": "S_DEVELOP",
+   "authField": "ACTVT",
+   "valLow": "02",
+   "valHigh": "",
+   "tier": "DEVELOPER",
+   "description": "SE38: S_DEVELOP-ACTVT=02"
+  },
+  {
+   "authObject": "S_DEVELOP",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "S_DEVELOP display activity"
+  },
+  {
+   "authObject": "S_DEVELOP",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "DEVELOPER",
+   "description": "S_DEVELOP delete activity"
+  },
+  {
+   "authObject": "S_DEVELOP",
+   "authField": "ACTVT",
+   "valLow": "16",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "SE37: S_DEVELOP-ACTVT=16"
+  },
+  {
+   "authObject": "S_RFC",
+   "authField": "RFC_NAME",
+   "valLow": "BAPI_SALESORDER_CREATEFROMDAT2",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "RFC sales order create"
+  },
+  {
+   "authObject": "S_RS_ADMWB",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "S_RS_ADMWB display activity"
+  },
+  {
+   "authObject": "S_RS_ADMWB",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "S_RS_ADMWB delete activity"
+  },
+  {
+   "authObject": "S_RS_ADMWB",
+   "authField": "ACTVT",
+   "valLow": "23",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "RSA1: S_RS_ADMWB-ACTVT=23"
+  },
+  {
+   "authObject": "S_RS_COMP",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "S_RS_COMP display activity"
+  },
+  {
+   "authObject": "S_RS_COMP",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "S_RS_COMP delete activity"
+  },
+  {
+   "authObject": "S_RS_COMP",
+   "authField": "ACTVT",
+   "valLow": "16",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "RSRT: S_RS_COMP-ACTVT=16"
+  },
+  {
+   "authObject": "S_SERVICE",
+   "authField": "SRV_NAME",
+   "valLow": "FAP_APPROVEBANKPAYMENTS_SRV",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "OData service Fiori: Approve Bank Payments"
+  },
+  {
+   "authObject": "S_SERVICE",
+   "authField": "SRV_NAME",
+   "valLow": "HCMFAB_APPROVE_LEAVE_SRV",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "OData service Fiori: Approve Leave Requests"
+  },
+  {
+   "authObject": "S_SERVICE",
+   "authField": "SRV_NAME",
+   "valLow": "HCMFAB_LEAVE_REQUEST_SRV",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "OData service Fiori: My Leave Requests"
+  },
+  {
+   "authObject": "S_SERVICE",
+   "authField": "SRV_NAME",
+   "valLow": "HCMFAB_MYPAYSTUBS_SRV",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "OData service Fiori: My Paystubs"
+  },
+  {
+   "authObject": "S_SERVICE",
+   "authField": "SRV_NAME",
+   "valLow": "HCMFAB_TIMESHEET_SRV",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "OData service Fiori: My Timesheet"
+  },
+  {
+   "authObject": "S_SERVICE",
+   "authField": "SRV_NAME",
+   "valLow": "MM_PUR_PO_MAINT_V2_SRV",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "OData service Fiori: Manage Purchase Orders"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "AJAB",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization AJAB – Asset Year-End Closing"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "AS01",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization AS01 – Create Asset Master"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "CAT2",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization CAT2 – Time Sheet: Maintain Times"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "CK11N",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization CK11N – Create Material Cost Estimate"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "CO01",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization CO01 – Create Production Order"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "CO02",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization CO02 – Change Production Order"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "CO03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization CO03 – Display Production Order"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "CO11N",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization CO11N – Enter Time Ticket for Production Order"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "CS01",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "Start authorization CS01 – Create Bill of Material"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "CS03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization CS03 – Display Bill of Material"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "F-53",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization F-53 – Post Outgoing Payment"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "F110",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization F110 – Automatic Payment Run"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "FB02",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization FB02 – Change Accounting Document"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "FB03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization FB03 – Display Accounting Document"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "FB50",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization FB50 – Enter G/L Account Document"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "FB60",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization FB60 – Enter Vendor Invoice"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "FB70",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization FB70 – Enter Customer Invoice"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "FBL1N",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization FBL1N – Vendor Line Items"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "FBL3N",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization FBL3N – G/L Account Line Items"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "FD32",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization FD32 – Change Customer Credit Management"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "FK03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization FK03 – Display Vendor"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "FS00",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization FS00 – G/L Account Master Maintenance"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "KP06",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization KP06 – Cost Center Planning"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "KS01",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization KS01 – Create Cost Center"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "KSB1",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization KSB1 – Cost Center Actual Line Items"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "LI11N",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization LI11N – Enter Inventory Count (WM)"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "LS24",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization LS24 – Display Quants for Material"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "LT01",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization LT01 – Create Transfer Order"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "LT03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization LT03 – Create TO for Delivery"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "LT10",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization LT10 – Create Transfer Order from List"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "LT12",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization LT12 – Confirm Transfer Order"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "LX03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization LX03 – Bin Status Report"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "MB52",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization MB52 – Warehouse Stocks of Material"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "MD01",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization MD01 – MRP Run"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "MD04",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization MD04 – Stock/Requirements List"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "ME21N",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization ME21N – Create Purchase Order"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "ME22N",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization ME22N – Change Purchase Order"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "ME23N",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization ME23N – Display Purchase Order"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "ME29N",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization ME29N – Release Purchase Order"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "ME2N",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization ME2N – Purchase Orders by PO Number"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "ME54N",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization ME54N – Release Purchase Requisition"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "MI04",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization MI04 – Enter Inventory Count"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "MIGO",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization MIGO – Goods Movement"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "MM01",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "Start authorization MM01 – Create Material"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "MM02",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "Start authorization MM02 – Change Material"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "MM03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization MM03 – Display Material"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "PA20",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization PA20 – Display HR Master Data"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "PA30",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization PA30 – Maintain HR Master Data"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "PA40",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization PA40 – Personnel Actions"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "PC00_M99_CALC",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization PC00_M99_CALC – Start Payroll"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "PT60",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "Start authorization PT60 – Time Evaluation"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "RSA1",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization RSA1 – Data Warehousing Workbench"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "RSRT",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization RSRT – BW Query Monitor"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "S_ALR_87013611",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization S_ALR_87013611 – Cost Centers: Actual/Plan/Variance"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "SE11",
+   "valHigh": "",
+   "tier": "DEVELOPER",
+   "description": "Start authorization SE11 – ABAP Dictionary Maintenance"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "SE37",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization SE37 – Function Builder"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "SE38",
+   "valHigh": "",
+   "tier": "DEVELOPER",
+   "description": "Start authorization SE38 – ABAP Editor"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "SE80",
+   "valHigh": "",
+   "tier": "DEVELOPER",
+   "description": "Start authorization SE80 – Object Navigator"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "SM37",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization SM37 – Job Overview"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "ST22",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization ST22 – ABAP Runtime Error Analysis"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "STMS",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization STMS – Transport Management System"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "SU01",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization SU01 – User Maintenance"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "VA01",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "Start authorization VA01 – Create Sales Order"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "VA02",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "Start authorization VA02 – Change Sales Order"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "VA03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization VA03 – Display Sales Order"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "VA05",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization VA05 – List of Sales Orders"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "VF01",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "Start authorization VF01 – Create Billing Document"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "VF03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization VF03 – Display Billing Document"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "VK11",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "Start authorization VK11 – Create Condition Record"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "VL01N",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization VL01N – Create Outbound Delivery"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "VL02N",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "Start authorization VL02N – Change Outbound Delivery"
+  },
+  {
+   "authObject": "S_TCODE",
+   "authField": "TCD",
+   "valLow": "XK01",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "Start authorization XK01 – Create Vendor (Central)"
+  },
+  {
+   "authObject": "S_USER_GRP",
+   "authField": "ACTVT",
+   "valLow": "02",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "SU01: S_USER_GRP-ACTVT=02"
+  },
+  {
+   "authObject": "S_USER_GRP",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "S_USER_GRP display activity"
+  },
+  {
+   "authObject": "S_USER_GRP",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "ADVANCED",
+   "description": "S_USER_GRP delete activity"
+  },
+  {
+   "authObject": "V_KONH_VKO",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "VK11: V_KONH_VKO-ACTVT=01"
+  },
+  {
+   "authObject": "V_KONH_VKO",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "V_KONH_VKO display activity"
+  },
+  {
+   "authObject": "V_KONH_VKO",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "V_KONH_VKO delete activity"
+  },
+  {
+   "authObject": "V_LIKP_VST",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "VL01N: V_LIKP_VST-ACTVT=01"
+  },
+  {
+   "authObject": "V_LIKP_VST",
+   "authField": "ACTVT",
+   "valLow": "02",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "VL02N: V_LIKP_VST-ACTVT=02"
+  },
+  {
+   "authObject": "V_LIKP_VST",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "V_LIKP_VST display activity"
+  },
+  {
+   "authObject": "V_LIKP_VST",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "V_LIKP_VST delete activity"
+  },
+  {
+   "authObject": "V_VBAK_VKO",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "VA01: V_VBAK_VKO-ACTVT=01"
+  },
+  {
+   "authObject": "V_VBAK_VKO",
+   "authField": "ACTVT",
+   "valLow": "02",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "VA02: V_VBAK_VKO-ACTVT=02"
+  },
+  {
+   "authObject": "V_VBAK_VKO",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "VA03: V_VBAK_VKO-ACTVT=03"
+  },
+  {
+   "authObject": "V_VBAK_VKO",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "V_VBAK_VKO delete activity"
+  },
+  {
+   "authObject": "V_VBRK_VKO",
+   "authField": "ACTVT",
+   "valLow": "01",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "VF01: V_VBRK_VKO-ACTVT=01"
+  },
+  {
+   "authObject": "V_VBRK_VKO",
+   "authField": "ACTVT",
+   "valLow": "03",
+   "valHigh": "",
+   "tier": "SELF_SERVICE",
+   "description": "VF03: V_VBRK_VKO-ACTVT=03"
+  },
+  {
+   "authObject": "V_VBRK_VKO",
+   "authField": "ACTVT",
+   "valLow": "06",
+   "valHigh": "",
+   "tier": "CORE",
+   "description": "V_VBRK_VKO delete activity"
+  }
+ ]
+}

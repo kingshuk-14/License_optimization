@@ -1,0 +1,43 @@
+{
+  "report": [
+    {
+      "fileName": "PRD_BW__SAM4U_BEXDUSE.txt",
+      "table": "BEXDUSE",
+      "sid": "PRD_BW",
+      "rows": 146
+    },
+    {
+      "fileName": "PRD_ECC__SAM4U_BEXDUSE.txt",
+      "table": "BEXDUSE",
+      "sid": "PRD_ECC",
+      "rows": 4840
+    },
+    {
+      "fileName": "S4_DEV__SAM4U_BEXDUSE.txt",
+      "table": "BEXDUSE",
+      "sid": "S4_DEV",
+      "rows": 76
+    }
+  ],
+  "sam4u": {
+    "rows": 5062,
+    "accepted": 5058,
+    "tcode": 3660,
+    "rfc": 0,
+    "odata": 1395,
+    "webdynpro": 1,
+    "report": 2,
+    "odataMatchedByHash": 0,
+    "unknownUser": 1,
+    "outOfWindow": 1,
+    "unresolvedHttp": 1,
+    "placeholder": 1,
+    "unknownType": 0
+  },
+  "execRows": 5058,
+  "fue": {
+    "assigned": 686.1999999999989,
+    "active": 228.33333333333113,
+    "dormant": 146
+  }
+}

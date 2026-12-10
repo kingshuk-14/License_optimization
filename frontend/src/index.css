@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* v1.6 SAP Fiori / Horizon look. Colours, radii and shadows come from the UI5 theming parameters
+   (--sap*), so light and dark Horizon both work. */
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    margin: 0; background: var(--sapBackgroundColor); color: var(--sapTextColor);
+    font-family: var(--sapFontFamily, "72", "72full", system-ui, Arial, sans-serif); font-size: var(--sapFontSize, .875rem);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { color: var(--sapTitleColor); }
+  b, strong { font-family: var(--sapFontBoldFamily); font-weight: normal; }
+  code { font-family: "72Mono", ui-monospace, monospace; font-size: .8125rem; background: var(--sapNeutralBackground); padding: 0 .25rem; border-radius: .25rem; }
+  a { color: var(--sapLinkColor); }
+  /* Visible keyboard focus everywhere (UI5 components draw their own). */
+  :focus-visible { outline: var(--sapContent_FocusWidth, .125rem) var(--sapContent_FocusStyle, solid) var(--sapContent_FocusColor, #0032a5); outline-offset: .0625rem; }
+  input[type='checkbox'], input[type='range'] { accent-color: var(--sapSelectedColor); }
+  input[type='checkbox'] { width: 1rem; height: 1rem; }
+}
+
+@layer components {
+  .rls-icon { color: inherit; flex-shrink: 0; }
+
+  /* Card: Horizon tile/card surface */
+  .card { background: var(--sapTile_Background); border-radius: var(--sapTile_BorderCornerRadius, 1rem); box-shadow: var(--sapContent_Shadow0); border: 0; color: var(--sapTextColor); }
+  .card-h { @apply px-4 pt-3 pb-2 flex items-start justify-between gap-3 flex-wrap; }
+  .card-title { font-family: var(--sapFontBoldFamily); font-size: var(--sapFontHeader6Size, .875rem); color: var(--sapTitleColor); }
+  .card-sub { font-size: var(--sapFontSmallSize, .75rem); color: var(--sapContent_LabelColor); margin-top: .125rem; }
+
+  /* Buttons that stay native follow the Horizon button spec (UI5 <Button> is used for page actions). */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .375rem; min-height: 2.25rem; padding: 0 .625rem;
+    border-radius: var(--sapButton_BorderCornerRadius, .5rem); font-family: var(--sapFontSemiboldDuplexFamily, var(--sapFontFamily)); font-size: var(--sapFontSize);
+    border: 1px solid transparent; cursor: pointer; transition: background-color .1s; white-space: nowrap; line-height: 1.2;
+  }
+  .btn:disabled { opacity: var(--sapContent_DisabledOpacity, .4); cursor: default; }
+  .btn-primary { @apply btn; background: var(--sapButton_Emphasized_Background); border-color: var(--sapButton_Emphasized_BorderColor); color: var(--sapButton_Emphasized_TextColor); }
+  .btn-primary:not(:disabled):hover { background: var(--sapButton_Emphasized_Hover_Background); }
+  .btn-dark, .btn-ghost { @apply btn; background: var(--sapButton_Background); border-color: var(--sapButton_BorderColor); color: var(--sapButton_TextColor); }
+  .btn-dark:not(:disabled):hover, .btn-ghost:not(:disabled):hover { background: var(--sapButton_Hover_Background); }
+  .btn-danger { @apply btn; background: var(--sapButton_Reject_Background); border-color: var(--sapButton_Reject_BorderColor); color: var(--sapButton_Reject_TextColor); }
+  .btn-danger:not(:disabled):hover { background: var(--sapButton_Reject_Hover_Background); }
+  .btn-transparent { @apply btn; background: transparent; color: var(--sapButton_Lite_TextColor); }
+  .btn-transparent:not(:disabled):hover { background: var(--sapButton_Lite_Hover_Background); }
+  .btn.text-xs, .btn-ghost.text-xs, .btn-danger.text-xs { min-height: 1.625rem; font-size: var(--sapFontSmallSize); padding: 0 .5rem; }
+
+  /* Native inputs styled like Horizon input fields */
+  .input {
+    width: 100%; min-height: 2.25rem; padding: 0 .625rem; font-size: var(--sapFontSize); color: var(--sapField_TextColor);
+    background: var(--sapField_Background); border: var(--sapField_BorderWidth, 1px) solid var(--sapField_BorderColor);
+    border-radius: var(--sapField_BorderCornerRadius, .25rem); box-shadow: var(--sapField_Shadow, none);
+  }
+  .input:hover { border-color: var(--sapField_Hover_BorderColor); background: var(--sapField_Hover_Background); }
+  .input:focus { outline: var(--sapContent_FocusWidth) solid var(--sapContent_FocusColor); outline-offset: -.1875rem; }
+  textarea.input { padding: .5rem .625rem; }
+  select.input { padding-right: 1.75rem; }
+  .label { display: block; font-size: var(--sapFontSize); color: var(--sapContent_LabelColor); margin-bottom: .25rem; }
+
+  /* Icon tab bar style for in-page tabs */
+  .tab {
+    position: relative; padding: .75rem 1rem; font-size: var(--sapFontSize); color: var(--sapContent_LabelColor); background: none; border: 0;
+    font-family: var(--sapFontSemiboldDuplexFamily, var(--sapFontFamily)); cursor: pointer; white-space: nowrap;
+  }
+  .tab:hover { color: var(--sapSelectedColor); }
+  .tab-active { color: var(--sapSelectedColor); }
+  .tab-active::after { content: ''; position: absolute; left: .5rem; right: .5rem; bottom: 0; height: .1875rem; border-radius: .125rem .125rem 0 0; background: var(--sapSelectedColor); }
+
+  /* Fiori responsive-table look for the shared data grid */
+  .rls-table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: var(--sapFontSize); }
+  .rls-table thead th {
+    background: var(--sapList_HeaderBackground); color: var(--sapList_HeaderTextColor); font-family: var(--sapFontSemiboldDuplexFamily, var(--sapFontFamily));
+    font-weight: normal; text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--sapList_HeaderBorderColor, var(--sapList_BorderColor)); white-space: nowrap; vertical-align: top;
+  }
+  .rls-table tbody td { padding: .5rem .75rem; border-bottom: 1px solid var(--sapList_BorderColor); color: var(--sapList_TextColor, var(--sapTextColor)); white-space: nowrap; }
+  :where(.rls-table) tbody tr { background: var(--sapList_Background); }
+  .rls-table.dense tbody td { padding: .25rem .75rem; }
+  .rls-table tbody tr:last-child td { border-bottom: 0; }
+  .rls-table tbody tr.clickable { cursor: pointer; }
+  .rls-table tbody tr.clickable:hover { background: var(--sapList_Hover_Background); }
+  .rls-table tbody tr:focus-visible { outline-offset: -.125rem; }
+
+  /* KPI tile (Fiori numeric content) */
+  .kpi { @apply card; padding: .625rem .875rem; display: flex; flex-direction: column; gap: .125rem; min-width: 0; text-align: left; }
+  .kpi.interactive { cursor: pointer; transition: box-shadow .1s, background-color .1s; }
+  .kpi.interactive:hover { background: var(--sapTile_Hover_Background); box-shadow: var(--sapContent_Shadow1); }
+  .kpi-label { font-size: var(--sapFontSize); color: var(--sapTile_TitleTextColor); display: flex; justify-content: space-between; gap: .5rem; align-items: flex-start; line-height: 1.25; }
+  .kpi-value { font-family: var(--sapFontFamily); font-size: 1.5rem; line-height: 2rem; font-variant-numeric: tabular-nums; color: var(--sapTile_TitleTextColor); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-sub { font-size: var(--sapFontSmallSize); color: var(--sapTile_TextColor); line-height: 1.3; }
+}
+
+/* Icons keep their box even with Tailwind's `inline` utility */
+ui5-icon.rls-icon { display: inline-block; vertical-align: -0.125em; }
+
+/* UI5 layout plumbing */
+.rls-page { height: 100%; }
+.rls-tab-body { font-family: var(--sapFontFamily); font-size: var(--sapFontSize); font-weight: 400; color: var(--sapTextColor); width: 100%; }
+
+/* Charts: Horizon chart axis/grid/tooltip */
+.recharts-wrapper, .recharts-surface { outline: none; }
+.recharts-bar-rectangle, .recharts-sector { cursor: pointer; }
+.recharts-cartesian-axis-tick-value, .recharts-label { fill: var(--sapContent_LabelColor); }
+.recharts-cartesian-grid line { stroke: var(--sapList_BorderColor); }
+.recharts-cartesian-axis-line, .recharts-cartesian-axis-tick-line { stroke: var(--sapGroup_ContentBorderColor); }
+.recharts-legend-item-text { color: var(--sapTextColor) !important; font-size: var(--sapFontSmallSize); }
+.recharts-default-tooltip { background: var(--sapGroup_ContentBackground) !important; border: 0 !important; border-radius: .5rem; box-shadow: var(--sapContent_Shadow1); color: var(--sapTextColor); }
+.recharts-tooltip-cursor { fill: var(--sapList_Hover_Background); }
+.recharts-label-list text, .recharts-label-list .recharts-text { fill: var(--sapTextColor); }
+
+::-webkit-scrollbar { width: .75rem; height: .75rem; }
+::-webkit-scrollbar-thumb { background: var(--sapScrollBar_FaceColor, #7b91a8); border-radius: .5rem; border: .1875rem solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-track { background: transparent; }

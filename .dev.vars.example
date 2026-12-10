@@ -1,0 +1,5 @@
+JWT_SECRET=local-dev-jwt-secret-please-rotate-2026
+# v1.5 client report: AI narrative via Claude (optional). Deployed: `wrangler pages secret put ANTHROPIC_API_KEY`
+ANTHROPIC_API_KEY=
+REPORT_AI_MODEL=claude-opus-5-5
+REPORT_AI_EFFORT=high

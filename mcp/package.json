@@ -1,0 +1,24 @@
+{
+  "name": "rise-license-suite-mcp",
+  "version": "1.5.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server for the RISE & S/4HANA License Optimization Suite (Claude, SAP Joule/BTP agents and other MCP clients)",
+  "bin": { "rise-license-mcp": "src/server.ts" },
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "start:http": "tsx src/server.ts --http",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "pdf-lib": "^1.17.1",
+    "tsx": "^4.23.15",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "^7.0.2"
+  }
+}

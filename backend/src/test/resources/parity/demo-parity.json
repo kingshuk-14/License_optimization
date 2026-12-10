@@ -1,0 +1,154 @@
+{
+  "tables": {
+    "USR02": {
+      "rows": 1533,
+      "sha256": "34b1b6dd6e9332f69ec137061d65e6eefc2ff775e70e97b4fec04f70e8277941"
+    },
+    "USER_ADDR": {
+      "rows": 1272,
+      "sha256": "fd2ad379b1312fedb95cb99fb39c52690388e479676238c3d53b64ce7309c4ca"
+    },
+    "USR06": {
+      "rows": 1447,
+      "sha256": "d9597aadd5fecad7ff37701fac71ff712872c5a59acffe6a5f6dfacac6287af3"
+    },
+    "AGR_DEFINE": {
+      "rows": 45,
+      "sha256": "19c053e0d8536301774305638183b056de69f93f4afd7ebf5dd3991c1b1b7004"
+    },
+    "AGR_AGRS": {
+      "rows": 20,
+      "sha256": "5c2576285e529e425fddebbb97c95217f8b5974be56342e05194bc321181dafe"
+    },
+    "AGR_USERS": {
+      "rows": 2629,
+      "sha256": "dd009e5c204940b6f3bd693d39439abeff99cae6077820a4209e6f257a84beda"
+    },
+    "AGR_1251": {
+      "rows": 265,
+      "sha256": "0c05f0f1a54e6f96c13a19090297c17d71b4ad3ca4e0af1e4f9da34dd80dc4a0"
+    },
+    "USOBT_C": {
+      "rows": 84,
+      "sha256": "40c51a4a668de6be5c29c44c6fb91969d95a977a04e1192bd9cd1c2a62b48b0b"
+    },
+    "SUSG": {
+      "rows": 5055,
+      "sha256": "d7908f3456549c7bc5121f6501a8a8dc6cad3c60308a7e414c317b70646741b4"
+    },
+    "VBAK": {
+      "rows": 7763,
+      "sha256": "655d78a4abbab7d63607c5054f09baeeb3c7f42c76bef1e974700eddee220373"
+    },
+    "VBRK": {
+      "rows": 5618,
+      "sha256": "90c3d2dc9c655288875889f85b0bd23a46f11bb70440b957c092f2a18cf6599d"
+    },
+    "VBFA": {
+      "rows": 5618,
+      "sha256": "80f6798d0dcf1f08455029337dd242ae32c1b4745eafd2d08fe3cf3dc33ceb88"
+    },
+    "EKKO": {
+      "rows": 2308,
+      "sha256": "38e76c8d2012605c3c200b2692e230ec904f26873552c7621e168a5e928666e7"
+    },
+    "RBKP": {
+      "rows": 1209,
+      "sha256": "40902371d3c90dc1a9af23a4faf082f47364252b87e786af2bc3ef15949b8268"
+    },
+    "BKPF": {
+      "rows": 9061,
+      "sha256": "246cff2e988fa75986bade7814b99d7d8e4f99d141aff6c2d74d3977d8fca934"
+    },
+    "MKPF": {
+      "rows": 1894,
+      "sha256": "a6852fd926527d36bce0394c1c4b1d08ef67dc41c7eb2bc2d9840fdeadff8705"
+    },
+    "AUFK": {
+      "rows": 1037,
+      "sha256": "b608569be7a83e1d14d23f905f12311d1419252fa7e9d11cd2cd707f08e173d6"
+    },
+    "QALS": {
+      "rows": 592,
+      "sha256": "2fa6d5956d26210e33fec1082ee6f6b602048bbfc1f38000cfb9881ab42d5947"
+    },
+    "QMEL": {
+      "rows": 1023,
+      "sha256": "c348cdf3b9d8fae6c348473dc8025968cefcb543ae9516a044428f6ed309d78b"
+    },
+    "CATSDB": {
+      "rows": 2673,
+      "sha256": "7197fd1a21b9f23b7a95c6c808146847f17d22de8ae99df61991f178083fdb28"
+    },
+    "CDHDR": {
+      "rows": 471,
+      "sha256": "4374cf591dc8466d3eefe7c332397bb4acc626b916fcb2250b0562d131812175"
+    },
+    "EDIDC": {
+      "rows": 1026,
+      "sha256": "690a7a852164caedf63449d27aafd51235d9beb399e160aa161ca8888c4bf633"
+    },
+    "SAP_PASSPORT": {
+      "rows": 4963,
+      "sha256": "da62ad1211e0c48a5daceb6f14fc28d38c130641e7c231d182cf6eeec92dd036"
+    },
+    "INTERFACE_REGISTRY": {
+      "rows": 14,
+      "sha256": "0ec5408272377dd123a8cbf2769c0b5f4170e5a57d9310aacc6b6870f1736136"
+    }
+  },
+  "stats": {
+    "consolidatedUsers": 1200,
+    "interfaces": 14,
+    "excludedAccounts": 72,
+    "roles": 45,
+    "authRows": 416,
+    "assignments": 2480,
+    "execRows": 5055,
+    "daDocuments": 33649,
+    "trimProposals": 4,
+    "daStats": {
+      "total": 33649,
+      "creates": 33178,
+      "followOn": 9867,
+      "passportExempt": 4384,
+      "batchExempt": 1143,
+      "billable": 17784,
+      "mixedFlagged": 1445,
+      "duplicates": 0
+    }
+  },
+  "fue": {
+    "assigned": 686.2,
+    "active": 228.333,
+    "dormant": 146
+  },
+  "daNet": 15146.2,
+  "ai": {
+    "CONSERVATIVE": {
+      "actions": 4,
+      "fueSaved": 106.3,
+      "daSaved": 0,
+      "baselineFue": 686.2,
+      "baselineDa": 15146.2
+    },
+    "BALANCED": {
+      "actions": 12,
+      "fueSaved": 170.067,
+      "daSaved": 4606.84,
+      "baselineFue": 686.2,
+      "baselineDa": 15146.2
+    },
+    "AGGRESSIVE": {
+      "actions": 22,
+      "fueSaved": 226.1,
+      "daSaved": 7845.5,
+      "baselineFue": 686.2,
+      "baselineDa": 15146.2
+    }
+  },
+  "balancedTarget150": {
+    "actions": 11,
+    "fueSaved": 158.467
+  }
+}

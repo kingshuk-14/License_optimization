@@ -1,0 +1,33 @@
+{
+  "name": "rise-fue-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@sap-theming/theming-base-content": "~11.36.4",
+    "@tanstack/react-table": "^8.21.3",
+    "@ui5/webcomponents": "~2.29.0",
+    "@ui5/webcomponents-base": "~2.29.0",
+    "@ui5/webcomponents-fiori": "~2.29.0",
+    "@ui5/webcomponents-icons": "~2.29.0",
+    "@ui5/webcomponents-react": "~2.29.0",
+    "pdf-lib": "^1.17.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.4"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.6"
+  }
+}

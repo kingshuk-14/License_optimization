@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: rise-license-suite-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_URL
+        sync: false # Set to Neon JDBC URL: jdbc:postgresql://<host>/neondb?sslmode=require
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MODEL_CACHE_SIZE
+        value: "4"
+      - key: ANTHROPIC_API_KEY
+        sync: false # Optional: enables Claude-written client report narratives
+      - key: REPORT_AI_MODEL
+        value: claude-opus-5-5
+      - key: REPORT_AI_EFFORT
+        value: high
+      - key: REPORT_AI_ENABLED
+        value: "true"
