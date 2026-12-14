@@ -3,8 +3,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { api, auth, setUnauthorizedHandler } from './api/client'
 import type { Principal, Snapshot } from './api/types'
 
-export type Route = 'dashboard' | 'explorer' | 'studio' | 'reports' | 'snapshots' | 'ruleset'
-const ROUTES: Route[] = ['dashboard', 'explorer', 'studio', 'reports', 'snapshots', 'ruleset']
+export type Route = 'dashboard' | 'explorer' | 'studio' | 'ecc' | 'reports' | 'snapshots' | 'ruleset'
+const ROUTES: Route[] = ['dashboard', 'explorer', 'studio', 'ecc', 'reports', 'snapshots', 'ruleset']
 
 interface Ctx {
   user: Principal | null

@@ -26,9 +26,11 @@ import * as PDFLib from 'pdf-lib'
 import { SuiteClient, SuiteError } from './suiteClient.js'
 import { NARRATIVE_JSON_SCHEMA, REPORT_VERSION, buildReportFacts, collectReportSources, resolveNarrative, type ReportFacts } from '../../shared/report.js'
 import { renderReportPdf } from '../../shared/reportPdf.js'
+import { assessEcc, eccSummary, eccUsersCsv, ECC_MODULE_VERSION, type EccData, type EccParams } from '../../shared/ecc.js'
+import { renderEccPdf } from '../../shared/eccPdf.js'
 
 export const SERVER_NAME = 'rise-license-suite'
-export const SERVER_VERSION = '1.5.0'
+export const SERVER_VERSION = '1.7.0'
 
 export interface ServerOptions {
   reportDir: string            // where generated PDFs are written
@@ -86,6 +88,7 @@ export function createMcpServer(suite: SuiteClient, opt: ServerOptions): McpServ
       'Start with list_snapshots and get_licence_overview. Drill down with list_roles, get_role, list_users, get_user, list_da_interfaces and list_da_documents. ' +
       'Quantify savings with run_ai_optimization or preview_actions, compare plans with compare_scenarios, and export the PFCG/SU10 runbook with get_runbook. ' +
       'For a client-ready PDF, call get_report_facts, write the narrative from those facts only, then call generate_client_report with that narrative. ' +
+      'For an SAP ECC landscape moving to S/4HANA or RISE with SAP, call get_ecc_transition_assessment (AS-IS ECC named-user licences, engines, indirect use; TO-BE FUE scenarios and delta) and generate_ecc_transition_report for the PDF. ' +
       'Figures are estimates from SAP extracts, not an SAP licence audit; the built-in tier ruleset may overstate tiers (see get_ruleset).',
   })
   const RO = { readOnlyHint: true, openWorldHint: false } as const
@@ -266,6 +269,60 @@ export function createMcpServer(suite: SuiteClient, opt: ServerOptions): McpServ
       }
       return { content: [
         { type: 'text' as const, text: JSON.stringify(summary, null, 1) },
+        { type: 'resource' as const, resource: { uri, mimeType: 'application/pdf', blob: Buffer.from(pdf).toString('base64') } },
+      ] }
+    }))
+
+  // ---- ECC → S/4HANA / RISE (v1.7) ---------------------------------------------------------------
+  const tierEnum = z.enum(['DEVELOPER', 'ADVANCED', 'CORE', 'SELF_SERVICE', 'NONE'])
+  const eccTypeEnum = z.enum(['DEVELOPER', 'PROFESSIONAL', 'LIMITED', 'EMPLOYEE', 'TEST', 'NOT_COUNTED', 'UNCLASSIFIED'])
+  const eccArgs = {
+    snapshotId: snapshotArg,
+    target: z.enum(['RISE', 'S4HANA_ONPREM']).default('RISE').describe('TO-BE model: RISE with SAP (subscription) or S/4HANA on-premise (FUE licences + maintenance).'),
+    basis: z.enum(['LIKE_FOR_LIKE', 'AUTHORIZATION', 'RIGHT_SIZED']).default('RIGHT_SIZED').describe('Scenario the recommended FUE quantity is based on.'),
+    bufferPct: z.number().min(0).max(100).default(10).describe('Growth / safety buffer added to the recommended FUE quantity.'),
+    unclassifiedAs: eccTypeEnum.optional().describe('ECC type used for dialog users without a USR06 licence type (SAP measurement default: PROFESSIONAL).'),
+    codeMap: z.record(eccTypeEnum).optional().describe('USR06 LIC_TYPE code → ECC type overrides, e.g. {"CB":"PROFESSIONAL","52":"NOT_COUNTED"}.'),
+    conversionMap: z.object({ DEVELOPER: tierEnum, PROFESSIONAL: tierEnum, LIMITED: tierEnum, EMPLOYEE: tierEnum }).partial().optional().describe('ECC type → FUE category for the like-for-like scenario (default Developer→Developer, Professional→Advanced, Limited→Core, Employee→Self-Service).'),
+    countInactiveInAsIs: z.boolean().optional().describe('Count locked / expired accounts in the AS-IS ECC total (default true).'),
+    prices: z.object({ currency: z.string().default('EUR'), eccUserPrice: z.record(z.number()).default({}), eccMaintenancePct: z.number().default(22), s4FuePrice: z.number().default(0),
+      s4MaintenancePct: z.number().default(22), conversionCreditPct: z.number().default(0), riseFuePerYear: z.number().default(0), daUnitPerYear: z.number().default(0) }).optional()
+      .describe('Optional prices for an indicative cost view (your contract or list prices; the suite ships none).'),
+  }
+  const eccFor = async (a: any) => {
+    const id = await suite.resolveSnapshot(a.snapshotId)
+    const data = await suite.get<EccData>(`/api/ecc/${id}`)
+    const params: Partial<EccParams> = { target: a.target, basis: a.basis, bufferPct: a.bufferPct, unclassifiedAs: a.unclassifiedAs, codeMap: a.codeMap, conversionMap: a.conversionMap, countInactiveInAsIs: a.countInactiveInAsIs, prices: a.prices ?? null }
+    for (const k of Object.keys(params) as (keyof EccParams)[]) if (params[k] === undefined) delete params[k]
+    return assessEcc(data, params)
+  }
+
+  server.registerTool('get_ecc_transition_assessment', { title: 'ECC licence AS-IS and S/4HANA / RISE TO-BE', annotations: RO,
+    description: 'For an SAP ECC landscape: AS-IS named users per ECC licence type (Developer, Professional, Limited Professional, Employee; USR06 consolidated per person), entitlements vs use (shelfware, over use), classification check against actual use, technical users and Digital Access volume, engines; ' +
+      'TO-BE FUE for RISE with SAP or S/4HANA on-premise in three scenarios (like-for-like, roles as-is, right-sized), the recommended FUE quantity with buffer, ECC-type-to-FUE matrix, delta and an optional cost view. Per-user rows are summarised; set includeUsers for the CSV.',
+    inputSchema: { ...eccArgs, includeUsers: z.boolean().default(false).describe('Append the per-user mapping as CSV.') } },
+    wrap(async (a: any) => {
+      const r = await eccFor(a)
+      const out: any = json(eccSummary(r), `ECC → ${r.toBe.targetLabel}: recommended ${r.toBe.recommended.contractFue} FUE (${r.toBe.recommended.label}, +${r.toBe.recommended.bufferPct}% buffer) vs ${r.delta.likeForLikeFue} FUE like-for-like. Estimates from SAP extracts, not an SAP measurement.`)
+      if (a.includeUsers) out.content.push({ type: 'text' as const, text: eccUsersCsv(r) })
+      return out
+    }))
+
+  server.registerTool('generate_ecc_transition_report', { title: 'ECC → S/4HANA / RISE report (PDF)', annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    description: 'Renders the ECC licence assessment and S/4HANA / RISE projection as a client-ready PDF (summary findings, AS-IS, TO-BE scenarios, recommended FUE, matrix, Digital Access, engines, optional cost view, method). Returns the PDF (embedded) and its saved path.',
+    inputSchema: { ...eccArgs, clientName: z.string().optional(), preparedBy: z.string().optional(), includeUserAppendix: z.boolean().default(true) } },
+    wrap(async (a: any) => {
+      const r = await eccFor(a)
+      const generatedAt = new Date().toISOString()
+      const pdf = await renderEccPdf(PDFLib, r, { clientName: a.clientName, preparedBy: a.preparedBy, generatedAt, includeUserAppendix: a.includeUserAppendix !== false })
+      await mkdir(opt.reportDir, { recursive: true })
+      const name = `${((a.clientName ?? 'Client').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'Client').slice(0, 40)}_ECC_to_${r.toBe.target === 'RISE' ? 'RISE' : 'S4HANA'}_${generatedAt.slice(0, 19).replace(/[:T]/g, '-')}.pdf`
+      const file = join(opt.reportDir, name)
+      await writeFile(file, pdf)
+      const uri = `rise://reports/${encodeURIComponent(name)}`
+      return { content: [
+        { type: 'text' as const, text: JSON.stringify({ file, uri, bytes: pdf.length, moduleVersion: ECC_MODULE_VERSION, snapshotId: r.snapshot.snapshotId, target: r.toBe.target,
+          headline: { eccNamedUsers: r.delta.eccNamedUsers, likeForLikeFue: r.delta.likeForLikeFue, rightSizedFue: r.delta.rightSizedFue, recommendedFue: r.delta.recommendedFue, savingVsLikeForLikePct: r.delta.savingVsLikeForLikePct } }, null, 1) },
         { type: 'resource' as const, resource: { uri, mimeType: 'application/pdf', blob: Buffer.from(pdf).toString('base64') } },
       ] }
     }))

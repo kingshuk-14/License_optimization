@@ -13,6 +13,7 @@ import snapshotRoutes from './routes/snapshots'
 import analyticsRoutes from './routes/analytics'
 import simulationRoutes from './routes/simulations'
 import reportRoutes from './routes/reports'
+import eccRoutes from './routes/ecc'
 import { openApiSpec } from './openapi'
 
 const app = new Hono<AppEnv>()
@@ -31,6 +32,7 @@ app.route('/api', snapshotRoutes)
 app.route('/api/analytics', analyticsRoutes)
 app.route('/api/simulations', simulationRoutes)
 app.route('/api/reports', reportRoutes)
+app.route('/api/ecc', eccRoutes)
 
 app.notFound(async c => {
   if (c.req.path.startsWith('/api/')) return c.json({ error: 'Not found', path: c.req.path }, 404)

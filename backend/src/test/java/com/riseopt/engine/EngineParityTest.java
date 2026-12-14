@@ -36,6 +36,22 @@ class EngineParityTest {
     }
 
     @Test
+    void eccAccountsAndEntitlementsMatch() {
+        // v1.7: every USR02 account with its USR06 licence type, per status and code, as in shared/ingest.ts
+        JsonNode g = golden.get("ecc");
+        Map<String, Integer> by = new java.util.TreeMap<>();
+        for (Ingestion.EccAccount a : result.eccAccounts()) by.merge(a.status() + "|" + a.licType(), 1, Integer::sum);
+        Map<String, Integer> want = new java.util.TreeMap<>();
+        g.get("accountsByStatusAndType").fields().forEachRemaining(e -> want.put(e.getKey(), e.getValue().asInt()));
+        assertThat(by).isEqualTo(want);
+        assertThat(result.eccAccounts().stream().filter(a -> a.userId() != null).count()).isEqualTo(g.get("linkedAccounts").asLong());
+        @SuppressWarnings("unchecked") java.util.List<Object> ent = (java.util.List<Object>) result.stats().get("eccEntitlements");
+        assertThat(ent).hasSize(g.get("entitlements").asInt());
+        @SuppressWarnings("unchecked") Map<String, Object> ecc = (Map<String, Object>) result.stats().get("ecc");
+        g.get("stats").fields().forEachRemaining(e -> assertThat(((Number) ecc.get(e.getKey())).longValue()).as("ecc." + e.getKey()).isEqualTo(e.getValue().asLong()));
+    }
+
+    @Test
     void fueAndDigitalAccessMatch() {
         double assigned = result.model().users.stream().mapToDouble(u -> u.assignedWeight).sum();
         double active = result.model().users.stream().mapToDouble(u -> u.activeWeight).sum();

@@ -9,13 +9,13 @@ import java.sql.ResultSet;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Applies /database/migration (V1 schema, V2 ruleset, V3 demo tenant, V4 SAM4U entry types, V5 exact 1/30, V6 ruleset RLS-SDG2024-2026.3, V7 ruleset RLS-SDG2024-2026.4) to a real embedded PostgreSQL 16. */
+/** Applies /database/migration (V1 schema, V2 ruleset, V3 demo tenant, V4 SAM4U entry types, V5 exact 1/30, V6 ruleset RLS-SDG2024-2026.3, V7 ruleset RLS-SDG2024-2026.4, V8 ECC user accounts) to a real embedded PostgreSQL 16. */
 class FlywayPostgresMigrationTest {
     @Test
     void migrationsApplyOnPostgres16() throws Exception {
         try (EmbeddedPostgres pg = EmbeddedPostgres.builder().start()) {
             var res = Flyway.configure().dataSource(pg.getPostgresDatabase()).locations("classpath:db/migration").load().migrate();
-            assertThat(res.migrationsExecuted).isEqualTo(7);
+            assertThat(res.migrationsExecuted).isEqualTo(8);
             try (Connection c = pg.getPostgresDatabase().getConnection()) {
                 ResultSet v = c.createStatement().executeQuery("SHOW server_version");
                 v.next();
@@ -40,6 +40,10 @@ class FlywayPostgresMigrationTest {
                     assertThat(t.next()).as(d.toString()).isTrue();
                     assertThat(t.getString(1)).as(d.toString()).isEqualTo(d.tier().name());
                 }
+                // V8 (v1.7): ECC accounts table for the ECC → S/4HANA / RISE assessment
+                ResultSet ecc = c.createStatement().executeQuery("SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'ecc_user_accounts' AND column_name IN ('lic_type', 'account_status', 'consolidated_user_id')");
+                ecc.next();
+                assertThat(ecc.getInt(1)).isEqualTo(3);
                 // generated weighted_da_units column
                 c.createStatement().execute("INSERT INTO sap_snapshots (tenant_id, contract_id, snapshot_name, extraction_date, ruleset_version) SELECT 1, contract_id, 't', DATE '2026-11-30', 'x' FROM landscape_contracts LIMIT 1");
                 c.createStatement().execute("INSERT INTO sap_interface_registry (snapshot_id, tenant_id, interface_id, tech_user_name, user_type, sap_sid, partner_system_name, origin_category) VALUES (1,1,1,'X','B','PRD','P','NON_SAP_3RD_PARTY')");

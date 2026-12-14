@@ -331,7 +331,57 @@ export function generateDemoLandscape(seed = 20261130): DemoResult {
   each(1.2, true, d => T.QMEL.push({ QMNUM: num('QN'), ERDAT: sapDate(d), ERNAM: 'PI_SHARED_RFC', QMART: 'Q1' }))
   each(1.5, true, d => { const so = num('SO'); T.VBAK.push({ VBELN: so, ERDAT: sapDate(d), ERNAM: 'PI_SHARED_RFC', AUART: 'ZOR', VKORG: '1000' }); if (rnd() < 0.3) passport(so, 'SAP_COMMERCE') })
 
+  applyDemoEccLicences(T)
   return { tables: T, contractedFue: 1000, contractedDocs: 18000 }
+}
+
+// ---------------------------------------------------------------------------
+// v1.7: ECC licence data for the demo (USR06 licence types + ECC_LICENSES entitlements).
+// Deterministic post-pass without the PRNG, so every other demo figure stays as in v1.6.
+// Codes follow the suite's default code table (shared/ecc.ts): CA Developer, CB Professional,
+// CC Limited Professional, CD Employee; a few users are left unclassified on purpose.
+// ---------------------------------------------------------------------------
+export function fnv1a(s: string): number {
+  let h = 0x811c9dc5
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) }
+  return h >>> 0
+}
+
+export const DEMO_ECC_LICENSES: Row[] = [
+  { KIND: 'USER', CODE: 'CA', NAME: 'SAP Application Developer', METRIC: 'Named users', LICENSED_QTY: '60', MEASURED_QTY: '', S4_TARGET: '', STATUS: '', UNIT_PRICE: '', NOTES: 'Demo entitlement' },
+  { KIND: 'USER', CODE: 'CB', NAME: 'SAP Application Professional', METRIC: 'Named users', LICENSED_QTY: '820', MEASURED_QTY: '', S4_TARGET: '', STATUS: '', UNIT_PRICE: '', NOTES: 'Demo entitlement' },
+  { KIND: 'USER', CODE: 'CC', NAME: 'SAP Application Limited Professional', METRIC: 'Named users', LICENSED_QTY: '300', MEASURED_QTY: '', S4_TARGET: '', STATUS: '', UNIT_PRICE: '', NOTES: 'Demo entitlement' },
+  { KIND: 'USER', CODE: 'CD', NAME: 'SAP Employee (ESS)', METRIC: 'Named users', LICENSED_QTY: '600', MEASURED_QTY: '', S4_TARGET: '', STATUS: '', UNIT_PRICE: '', NOTES: 'Demo entitlement' },
+  { KIND: 'ENGINE', CODE: 'HR_PAYROLL', NAME: 'SAP Payroll Processing', METRIC: 'Employee master records', LICENSED_QTY: '2500', MEASURED_QTY: '2214', S4_TARGET: 'SAP S/4HANA HCM compatibility scope or SAP SuccessFactors Employee Central Payroll', STATUS: 'REVIEW', UNIT_PRICE: '', NOTES: 'Demo assumption: HCM roadmap decision pending' },
+  { KIND: 'ENGINE', CODE: 'TRM', NAME: 'SAP Treasury and Risk Management', METRIC: 'Revenue (EUR m)', LICENSED_QTY: '2000', MEASURED_QTY: '1850', S4_TARGET: 'SAP S/4HANA Treasury and Risk Management', STATUS: 'CONVERT', UNIT_PRICE: '', NOTES: 'Demo assumption' },
+  { KIND: 'ENGINE', CODE: 'BATCH_MGMT', NAME: 'Batch Management for process industries', METRIC: 'Revenue (EUR m)', LICENSED_QTY: '2000', MEASURED_QTY: '1850', S4_TARGET: 'SAP S/4HANA base scope', STATUS: 'INCLUDED', UNIT_PRICE: '', NOTES: 'Demo assumption: confirm in order form' },
+  { KIND: 'ENGINE', CODE: 'WM', NAME: 'Warehouse Management (LE-WM)', METRIC: 'Warehouse numbers', LICENSED_QTY: '4', MEASURED_QTY: '3', S4_TARGET: 'SAP Extended Warehouse Management (embedded)', STATUS: 'REVIEW', UNIT_PRICE: '', NOTES: 'Demo assumption: basic vs advanced EWM scope' },
+  { KIND: 'ENGINE', CODE: 'BW_RUNTIME', NAME: 'SAP NetWeaver BW runtime', METRIC: 'Users', LICENSED_QTY: '400', MEASURED_QTY: '310', S4_TARGET: 'SAP BW/4HANA or SAP Datasphere', STATUS: 'REVIEW', UNIT_PRICE: '', NOTES: 'Demo assumption' },
+  { KIND: 'ENGINE', CODE: 'SRM', NAME: 'SAP SRM 7.0 (legacy procurement)', METRIC: 'Users', LICENSED_QTY: '150', MEASURED_QTY: '0', S4_TARGET: 'Not needed (procurement runs in SAP Ariba)', STATUS: 'RETIRE', UNIT_PRICE: '', NOTES: 'Demo assumption' },
+]
+
+export function applyDemoEccLicences(T: Tables): void {
+  const roles = new Map<string, Set<string>>()
+  for (const a of T.AGR_USERS ?? []) {
+    if (a.SID !== 'PRD_ECC' || a.TO_DAT !== '99991231') continue
+    const s = roles.get(a.UNAME) ?? new Set<string>(); s.add(a.AGR_NAME); roles.set(a.UNAME, s)
+  }
+  const codeFor = (bname: string): string => {
+    const rs = roles.get(bname)
+    if (rs && rs.size > 0 && [...rs].every(r => r === 'Z_ESS_EMPLOYEE')) return 'CD'
+    const h = fnv1a(bname) % 100
+    return h < 64 ? 'CB' : h < 86 ? 'CC' : h < 92 ? 'CD' : h < 96 ? '' : 'CB'
+  }
+  const out: Row[] = []
+  for (const r of T.USR06 ?? []) {
+    const c = r.SID === 'S4_DEV' ? 'CA' : codeFor(r.BNAME)
+    if (c) out.push({ SID: r.SID, BNAME: r.BNAME, LIC_TYPE: c })
+  }
+  for (const u of T.USR02 ?? []) {
+    if (u.USTYP === 'A' && (u.UFLAG !== '0' || u.GLTGB !== '99991231')) out.push({ SID: u.SID, BNAME: u.BNAME, LIC_TYPE: fnv1a(u.BNAME) % 4 === 0 ? 'CC' : 'CB' })
+  }
+  T.USR06 = out
+  T.ECC_LICENSES = DEMO_ECC_LICENSES.map(r => ({ ...r }))
 }
 
 // ---------------------------------------------------------------------------

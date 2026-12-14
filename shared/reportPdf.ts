@@ -14,8 +14,8 @@ type Font = PDFLibNS.PDFFont
 type Page = PDFLibNS.PDFPage
 type RGB = ReturnType<PDFLib['rgb']>
 
-const A4: [number, number] = [595.28, 841.89]
-const M = { l: 52, r: 52, t: 64, b: 64 }
+export const A4: [number, number] = [595.28, 841.89]
+export const M = { l: 52, r: 52, t: 64, b: 64 }
 
 export interface PdfRenderOptions { includeAppendix?: boolean }
 
@@ -185,14 +185,14 @@ const AREA: Record<string, string> = { FUE: 'FUE', DIGITAL_ACCESS: 'Digital Acce
 const REPLACE: [RegExp, string][] = [[/[−‐‑]/g, '-'], [/→/g, '->'], [/←/g, '<-'], [/≥/g, '>='], [/≤/g, '<='], [/≈/g, '~'],
   [/[   ]/g, ' '], [/[✓✔]/g, 'v'], [/·/g, '·'], [/[\r\t]/g, ' ']]
 
-class Writer {
+export class Writer {
   page!: Page
   y = 0
   pages: Page[] = []
   readonly W = A4[0] - M.l - M.r
   c: Record<'navy' | 'sky' | 'slate' | 'light' | 'line' | 'text' | 'muted' | 'rose' | 'emerald' | 'amber' | 'white', RGB>
   private charset: Set<number>
-  constructor(private lib: PDFLib, private doc: PDFLibNS.PDFDocument, private font: Font, private bold: Font, private italic: Font) {
+  constructor(private lib: PDFLib, private doc: PDFLibNS.PDFDocument, readonly font: Font, readonly bold: Font, readonly italic: Font) {
     const h = (x: string) => lib.rgb(parseInt(x.slice(1, 3), 16) / 255, parseInt(x.slice(3, 5), 16) / 255, parseInt(x.slice(5, 7), 16) / 255)
     this.c = { navy: h('#0b1f3a'), sky: h('#0284c7'), slate: h('#94a3b8'), light: h('#f1f5f9'), line: h('#cbd5e1'), text: h('#1e293b'), muted: h('#64748b'),
       rose: h('#e11d48'), emerald: h('#059669'), amber: h('#d97706'), white: h('#ffffff') }

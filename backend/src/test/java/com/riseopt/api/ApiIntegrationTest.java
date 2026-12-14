@@ -306,4 +306,33 @@ class ApiIntegrationTest {
         String t = token; token = null;
         try { postJson("/api/reports/narrative", Map.of("facts", Map.of()), 401); } finally { token = t; }
     }
+
+    /** v1.7: ECC → S/4HANA / RISE assessment data has the same shape and figures as the edge API. */
+    @Test @Order(9)
+    void eccAssessmentData() throws Exception {
+        JsonNode d = call(get("/api/ecc/" + snapshotId), 200);
+        assertThat(d.get("snapshot").get("snapshotId").asLong()).isEqualTo(snapshotId);
+        assertThat(d.get("snapshot").get("windowMonths").asInt()).isEqualTo(12);
+        assertThat(d.get("users").size()).isEqualTo(1200);
+        assertThat(d.get("accounts").size()).isEqualTo(1533);
+        assertThat(d.get("interfaces").size()).isEqualTo(14);
+        assertThat(d.get("digitalAccess").size()).isEqualTo(9);
+        assertThat(d.get("entitlements").size()).isEqualTo(10);
+        assertThat(d.get("weights").get("ADVANCED").asDouble()).isEqualTo(1.0);
+        int cb = 0, linked = 0, technical = 0;
+        for (JsonNode a : d.get("accounts")) {
+            if (a.get("licType").asText().equals("CB")) cb++;
+            if (!a.get("userId").isNull()) linked++;
+            if (a.get("status").asText().equals("TECHNICAL")) technical++;
+        }
+        assertThat(cb).isEqualTo(963);
+        assertThat(linked).isEqualTo(1447);
+        assertThat(technical).isEqualTo(14);
+        JsonNode u0 = d.get("users").get(0);
+        assertThat(u0.has("trimmedTier") && u0.has("assignedTier") && u0.get("sids").isArray()).isTrue();
+        double net = 0;
+        for (JsonNode x : d.get("digitalAccess")) net += x.get("netUnits").asDouble();
+        assertThat(net).isCloseTo(15146.2, within(0.01));
+        call(get("/api/ecc/999999"), 404);
+    }
 }

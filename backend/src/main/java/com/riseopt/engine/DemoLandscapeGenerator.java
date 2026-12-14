@@ -331,6 +331,7 @@ public final class DemoLandscapeGenerator {
         each.accept(new Each(1.2, true, d -> T.get("QMEL").add(row("QMNUM", num.apply("QN"), "ERDAT", sapDate(d), "ERNAM", "PI_SHARED_RFC", "QMART", "Q1"))));
         each.accept(new Each(1.5, true, d -> { String so = num.apply("SO"); T.get("VBAK").add(row("VBELN", so, "ERDAT", sapDate(d), "ERNAM", "PI_SHARED_RFC", "AUART", "ZOR", "VKORG", "1000")); if (rng.next() < 0.3) passport.accept(new String[]{so, "SAP_COMMERCE"}); }));
 
+        applyDemoEccLicences(T, S.get("eccLicenses"));
         return new Result(T, CONTRACTED_FUE, CONTRACTED_DOCS);
     }
 
@@ -349,5 +350,46 @@ public final class DemoLandscapeGenerator {
             }
         }
         return sb.toString();
+    }
+
+    // ---------------------------------------------------------------------------------------------------------------
+    // v1.7: ECC licence data (USR06 licence types + ECC_LICENSES entitlements); deterministic post-pass without the PRNG,
+    // identical to applyDemoEccLicences() in shared/demo.ts.
+    // ---------------------------------------------------------------------------------------------------------------
+    public static long fnv1a(String s) {
+        int h = 0x811c9dc5;
+        for (int i = 0; i < s.length(); i++) { h ^= s.charAt(i); h *= 16777619; }
+        return Integer.toUnsignedLong(h);
+    }
+
+    static void applyDemoEccLicences(Map<String, List<Map<String, String>>> T, JsonNode eccLicenses) {
+        Map<String, java.util.Set<String>> roles = new java.util.HashMap<>();
+        for (Map<String, String> a : T.getOrDefault("AGR_USERS", List.of())) {
+            if (!"PRD_ECC".equals(a.get("SID")) || !"99991231".equals(a.get("TO_DAT"))) continue;
+            roles.computeIfAbsent(a.get("UNAME"), k -> new java.util.HashSet<>()).add(a.get("AGR_NAME"));
+        }
+        java.util.function.Function<String, String> codeFor = bname -> {
+            java.util.Set<String> rs = roles.get(bname);
+            if (rs != null && !rs.isEmpty() && rs.stream().allMatch("Z_ESS_EMPLOYEE"::equals)) return "CD";
+            long h = fnv1a(bname) % 100;
+            return h < 64 ? "CB" : h < 86 ? "CC" : h < 92 ? "CD" : h < 96 ? "" : "CB";
+        };
+        List<Map<String, String>> out = new ArrayList<>();
+        for (Map<String, String> r : T.getOrDefault("USR06", List.of())) {
+            String c = "S4_DEV".equals(r.get("SID")) ? "CA" : codeFor.apply(r.get("BNAME"));
+            if (!c.isEmpty()) out.add(row("SID", r.get("SID"), "BNAME", r.get("BNAME"), "LIC_TYPE", c));
+        }
+        for (Map<String, String> u : T.getOrDefault("USR02", List.of())) {
+            if ("A".equals(u.get("USTYP")) && (!"0".equals(u.get("UFLAG")) || !"99991231".equals(u.get("GLTGB"))))
+                out.add(row("SID", u.get("SID"), "BNAME", u.get("BNAME"), "LIC_TYPE", fnv1a(u.get("BNAME")) % 4 == 0 ? "CC" : "CB"));
+        }
+        T.put("USR06", out);
+        List<Map<String, String>> ent = new ArrayList<>();
+        if (eccLicenses != null) for (JsonNode e : eccLicenses) {
+            Map<String, String> m = new LinkedHashMap<>();
+            e.fields().forEachRemaining(f -> m.put(f.getKey(), f.getValue().asText()));
+            ent.add(m);
+        }
+        T.put("ECC_LICENSES", ent);
     }
 }

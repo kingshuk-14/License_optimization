@@ -9,8 +9,8 @@
       "sha256": "fd2ad379b1312fedb95cb99fb39c52690388e479676238c3d53b64ce7309c4ca"
     },
     "USR06": {
-      "rows": 1447,
-      "sha256": "d9597aadd5fecad7ff37701fac71ff712872c5a59acffe6a5f6dfacac6287af3"
+      "rows": 1452,
+      "sha256": "65c398f031229b11bb31bc0bfa99ec841e4f28da804c94c8d1efad5c4b2703c2"
     },
     "AGR_DEFINE": {
       "rows": 45,
@@ -95,6 +95,10 @@
     "INTERFACE_REGISTRY": {
       "rows": 14,
       "sha256": "0ec5408272377dd123a8cbf2769c0b5f4170e5a57d9310aacc6b6870f1736136"
+    },
+    "ECC_LICENSES": {
+      "rows": 10,
+      "sha256": "c1c7103326512cb75b14460b6956624cabc1453428e04e646b4c0a146aeca435"
     }
   },
   "stats": {
@@ -150,5 +154,27 @@
   "balancedTarget150": {
     "actions": 11,
     "fueSaved": 158.467
+  },
+  "ecc": {
+    "stats": {
+      "usr06Rows": 1452,
+      "accounts": 1533,
+      "accountsWithLicType": 1452,
+      "entitlements": 10
+    },
+    "accountsByStatusAndType": {
+      "ACTIVE|": 67,
+      "ACTIVE|CA": 25,
+      "ACTIVE|CB": 910,
+      "ACTIVE|CC": 288,
+      "ACTIVE|CD": 157,
+      "EXPIRED|CB": 19,
+      "EXPIRED|CC": 5,
+      "LOCKED|CB": 34,
+      "LOCKED|CC": 14,
+      "TECHNICAL|": 14
+    },
+    "linkedAccounts": 1447,
+    "entitlements": 10
   }
 }

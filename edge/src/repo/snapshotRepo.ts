@@ -22,6 +22,8 @@ export async function persistIngest(db: D1Database, snapshotId: number, tenantId
     }))
   await insertMany(db, 'sap_excluded_accounts', ['snapshot_id', 'user_name', 'sap_sid', 'user_type', 'exclusion_reason', 'last_logon_date'],
     r.excluded.map(e => [snapshotId, e.userName, e.sid, e.userType, e.reason, e.lastLogon]))
+  await insertMany(db, 'ecc_user_accounts', ['snapshot_id', 'consolidated_user_id', 'user_name', 'sap_sid', 'user_type', 'lic_type', 'account_status', 'last_logon_date'],
+    (r.eccAccounts ?? []).map(a => [snapshotId, a.userId, a.userName, a.sid, a.userType, a.licType, a.status, a.lastLogon]))
   const rows: AuthRow[] = []
   for (const rr of m.roleRows.values()) rows.push(...rr)
   rows.push(...r.compositeRows)

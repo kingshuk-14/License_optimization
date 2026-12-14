@@ -30,10 +30,13 @@ public final class ExtractParsers {
             "USR02", "USR06", "USER_ADDR", "AGR_DEFINE", "AGR_AGRS", "AGR_USERS", "AGR_1251", "AGR_1252", "USOBT_C", "TSTCA", "SUSG", "ST03N",
             "STAD", "VBAK", "VBRK", "VBFA", "EKKO", "RBKP", "BKPF", "MKPF", "AUFK", "QALS", "QMEL", "CATSDB", "CDHDR", "EDIDC", "SAP_PASSPORT", "INTERFACE_REGISTRY",
             // SAM4U extractor add-on: SE16N export of /SAM4U/BEXDUSE (active usage, MONI + STAD)
-            "BEXDUSE");
+            "BEXDUSE",
+            // v1.7: ECC entitlements (purchased named users per licence type and engines)
+            "ECC_LICENSES");
 
     private static final List<Map.Entry<String, List<String>>> SIGNATURES = List.of(
             Map.entry("BEXDUSE", List.of("BNAME", "PROGRAM_NAME", "LASTUSEDDATE")),
+            Map.entry("ECC_LICENSES", List.of("KIND", "CODE", "LICENSED_QTY")),
             Map.entry("AGR_1251", List.of("AGR_NAME", "OBJECT", "FIELD", "LOW")), Map.entry("AGR_AGRS", List.of("AGR_NAME", "CHILD_AGR")),
             Map.entry("AGR_USERS", List.of("AGR_NAME", "UNAME")), Map.entry("AGR_DEFINE", List.of("AGR_NAME", "TEXT")),
             Map.entry("USOBT_C", List.of("NAME", "TYPE", "OBJECT", "FIELD")), Map.entry("TSTCA", List.of("TCODE", "OBJCT", "FIELD", "VALUE")),

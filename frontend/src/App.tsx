@@ -1,3 +1,4 @@
+// v1.7: menu entry "ECC → S/4HANA / RISE" (ECC licence AS-IS and TO-BE projection).
 // v1.6: SAP Fiori shell — ShellBar (product title, snapshot context, theme + user menu) and SideNavigation
 // inside a NavigationLayout. Routes and pages are unchanged.
 import { useEffect, useState } from 'react'
@@ -8,6 +9,7 @@ import {
 import '@ui5/webcomponents-icons/dist/overview-chart.js'
 import '@ui5/webcomponents-icons/dist/drill-down.js'
 import '@ui5/webcomponents-icons/dist/lab.js'
+import '@ui5/webcomponents-icons/dist/process.js'
 import '@ui5/webcomponents-icons/dist/document-text.js'
 import '@ui5/webcomponents-icons/dist/database.js'
 import '@ui5/webcomponents-icons/dist/course-book.js'
@@ -23,6 +25,7 @@ import { Studio } from './pages/Studio'
 import { Snapshots } from './pages/Snapshots'
 import { Ruleset } from './pages/Ruleset'
 import { Reports } from './pages/Reports'
+import { EccTransition } from './pages/EccTransition'
 import { Login } from './pages/Login'
 import { applyTheme, initialTheme, type ThemeId } from './fiori/theme'
 
@@ -30,6 +33,7 @@ const NAV: { route: Route; label: string; icon: string }[] = [
   { route: 'dashboard', label: 'Executive Dashboard', icon: 'overview-chart' },
   { route: 'explorer', label: 'Drill-Down Explorer', icon: 'drill-down' },
   { route: 'studio', label: 'Simulation Studio', icon: 'lab' },
+  { route: 'ecc', label: 'ECC → S/4HANA / RISE', icon: 'process' },
   { route: 'reports', label: 'Client Reports', icon: 'document-text' },
   { route: 'snapshots', label: 'Landscape Upload', icon: 'database' },
   { route: 'ruleset', label: 'FUE Ruleset', icon: 'course-book' },
@@ -106,6 +110,7 @@ function Shell() {
           {route === 'dashboard' && <Dashboard />}
           {route === 'explorer' && <Explorer />}
           {route === 'studio' && <Studio />}
+          {route === 'ecc' && <EccTransition />}
           {route === 'reports' && <Reports />}
           {route === 'snapshots' && <Snapshots />}
           {route === 'ruleset' && <Ruleset />}

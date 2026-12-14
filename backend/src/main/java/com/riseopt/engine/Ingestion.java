@@ -38,13 +38,23 @@ public final class Ingestion {
     public record ExecRow(int userId, String sid, String entry, String entryType, long count, String lastUsed) {}
     public record ExcludedAccount(String userName, String sid, String userType, String reason, String lastLogon) {}
     public record CheckRow(String entryType, String entryId, String authObject, String authField, String value) {}
+    /** v1.7: every USR02 account with its USR06 licence type (ECC AS-IS assessment). */
+    public record EccAccount(Integer userId, String userName, String sid, String userType, String licType, String status, String lastLogon) {}
 
     public record Result(SnapshotModel model, List<AuthRow> compositeRows, List<Assignment> assignments, List<ExecRow> execRows,
-                         List<DaDocument> daDocs, List<ExcludedAccount> excluded, List<CheckRow> checkRows, Map<String, Object> stats) {}
+                         List<DaDocument> daDocs, List<ExcludedAccount> excluded, List<CheckRow> checkRows, List<EccAccount> eccAccounts, Map<String, Object> stats) {}
 
     // ------------------------------------------------------------------ helpers (JS semantics)
     static String up(String s) { return s == null ? "" : s.trim().toUpperCase(Locale.ROOT); }
     static String or(String a, String b) { return a == null || a.isEmpty() ? b : a; }
+    static String trim(String s) { return s == null ? "" : s.trim(); }
+    /** JS Number() semantics for optional numeric extract cells: blank or invalid = null, integral values stay integers. */
+    static Number num(String v) {
+        String t = v == null ? "" : v.trim().replace(",", "");
+        if (t.isEmpty()) return null;
+        try { double d = Double.parseDouble(t); if (Double.isNaN(d) || Double.isInfinite(d)) return null; return d == Math.rint(d) && Math.abs(d) < 1e15 ? (Number) (long) d : (Number) d; }
+        catch (NumberFormatException e) { return null; }
+    }
     static String get(Map<String, String> r, String k) { return r.get(k); }
 
     /** JavaScript parseInt semantics (leading integer, NaN → null). */
@@ -147,6 +157,16 @@ public final class Ingestion {
         Set<String> ifaceSeen = new HashSet<>();
         int uid = 1, iid = 1;
         Set<String> sids = new TreeSet<>();
+        // v1.7: USR06 licence type per SID|BNAME and the account list for the ECC assessment
+        Map<String, String> licType = new HashMap<>();
+        for (Map<String, String> r : tbl.apply("USR06")) {
+            String k = or(up(r.get("SID")), "PRD") + "|" + up(r.get("BNAME"));
+            String v = r.get("LIC_TYPE") == null ? "" : r.get("LIC_TYPE").trim().toUpperCase(Locale.ROOT);
+            if (!v.isEmpty()) licType.putIfAbsent(k, v);
+        }
+        List<Object[]> accts = new ArrayList<>(); // {sid, bname, ustyp, status, key, lastLogon}
+        Set<String> acctSeen = new HashSet<>();
+        java.util.function.Consumer<Object[]> acct = a -> { if (acctSeen.add(a[0] + "|" + a[1])) accts.add(a); };
         for (Map<String, String> r : tbl.apply("USR02")) {
             String sid = or(up(r.get("SID")), "PRD");
             sids.add(sid);
@@ -156,10 +176,10 @@ public final class Ingestion {
             int uflag = uf == null ? 0 : uf;
             String validTo = iso(r.get("GLTGB")), validFrom = iso(r.get("GLTGV")), lastLogon = iso(r.get("TRDAT"));
             if (ustyp.equals("A") || ustyp.equals("L")) {
-                if (uflag > 0) { excluded.add(new ExcludedAccount(bname, sid, ustyp, "LOCKED (UFLAG=" + uflag + ")", lastLogon)); continue; }
-                if (validTo != null && validTo.compareTo(asOf) < 0) { excluded.add(new ExcludedAccount(bname, sid, ustyp, "EXPIRED (GLTGB=" + validTo + ")", lastLogon)); continue; }
-                if (validFrom != null && validFrom.compareTo(asOf) > 0) { excluded.add(new ExcludedAccount(bname, sid, ustyp, "NOT_YET_VALID", lastLogon)); continue; }
-                if (ustyp.equals("L")) { excluded.add(new ExcludedAccount(bname, sid, ustyp, "REFERENCE_USER", lastLogon)); continue; }
+                if (uflag > 0) { excluded.add(new ExcludedAccount(bname, sid, ustyp, "LOCKED (UFLAG=" + uflag + ")", lastLogon)); acct.accept(new Object[]{sid, bname, ustyp, "LOCKED", null, lastLogon}); continue; }
+                if (validTo != null && validTo.compareTo(asOf) < 0) { excluded.add(new ExcludedAccount(bname, sid, ustyp, "EXPIRED (GLTGB=" + validTo + ")", lastLogon)); acct.accept(new Object[]{sid, bname, ustyp, "EXPIRED", null, lastLogon}); continue; }
+                if (validFrom != null && validFrom.compareTo(asOf) > 0) { excluded.add(new ExcludedAccount(bname, sid, ustyp, "NOT_YET_VALID", lastLogon)); acct.accept(new Object[]{sid, bname, ustyp, "NOT_YET_VALID", null, lastLogon}); continue; }
+                if (ustyp.equals("L")) { excluded.add(new ExcludedAccount(bname, sid, ustyp, "REFERENCE_USER", lastLogon)); acct.accept(new Object[]{sid, bname, ustyp, "REFERENCE_USER", null, lastLogon}); continue; }
                 Map<String, String> a = addr.get(bname);
                 String key = or(up(a == null ? null : a.get("SMTP_ADDR")), bname);
                 ConsolidatedUser u = users.get(key);
@@ -175,7 +195,9 @@ public final class Ingestion {
                 if (!u.sids.contains(sid)) u.sids.add(sid);
                 if (lastLogon != null && (u.lastLogon == null || lastLogon.compareTo(u.lastLogon) > 0)) u.lastLogon = lastLogon;
                 sidUserToKey.put(sid + "|" + bname, key);
+                acct.accept(new Object[]{sid, bname, ustyp, "ACTIVE", key, lastLogon});
             } else if (ustyp.equals("B") || ustyp.equals("C") || ustyp.equals("S")) {
+                acct.accept(new Object[]{sid, bname, ustyp, "TECHNICAL", null, lastLogon});
                 if (uflag > 0) { excluded.add(new ExcludedAccount(bname, sid, ustyp, "LOCKED (UFLAG=" + uflag + ")", lastLogon)); continue; }
                 if (!ifaceSeen.add(sid + "|" + bname)) continue;
                 Map<String, String> reg = registry.get(bname);
@@ -190,6 +212,27 @@ public final class Ingestion {
             }
         }
         stats.put("sids", new ArrayList<>(sids));
+        List<EccAccount> eccAccounts = new ArrayList<>();
+        for (Object[] a : accts) {
+            String key = (String) a[4];
+            eccAccounts.add(new EccAccount(key == null ? null : users.get(key).id, (String) a[1], (String) a[0], (String) a[2],
+                    licType.getOrDefault(a[0] + "|" + a[1], ""), (String) a[3], (String) a[5]));
+        }
+        List<Map<String, Object>> eccEntitlements = new ArrayList<>();
+        for (Map<String, String> r : tbl.apply("ECC_LICENSES")) {
+            String kind = up(r.get("KIND")).equals("ENGINE") ? "ENGINE" : "USER";
+            Map<String, Object> e = new LinkedHashMap<>();
+            e.put("kind", kind); e.put("code", up(r.get("CODE"))); e.put("name", trim(r.get("NAME")));
+            e.put("metric", r.get("METRIC") == null ? (kind.equals("USER") ? "Named users" : "") : r.get("METRIC").trim());
+            e.put("licensedQty", num(r.get("LICENSED_QTY"))); e.put("measuredQty", num(r.get("MEASURED_QTY")));
+            e.put("s4Target", trim(r.get("S4_TARGET"))); e.put("status", up(r.get("STATUS"))); e.put("unitPrice", num(r.get("UNIT_PRICE"))); e.put("notes", trim(r.get("NOTES")));
+            if (!((String) e.get("code")).isEmpty() || !((String) e.get("name")).isEmpty()) eccEntitlements.add(e);
+        }
+        Map<String, Object> eccStats = new LinkedHashMap<>();
+        eccStats.put("usr06Rows", tbl.apply("USR06").size()); eccStats.put("accounts", eccAccounts.size());
+        eccStats.put("accountsWithLicType", eccAccounts.stream().filter(a -> !a.licType().isEmpty()).count()); eccStats.put("entitlements", eccEntitlements.size());
+        stats.put("ecc", eccStats);
+        if (!eccEntitlements.isEmpty()) stats.put("eccEntitlements", eccEntitlements);
 
         // ---------------- roles ----------------
         Map<String, Map<String, String>> defs = new LinkedHashMap<>();
@@ -465,7 +508,7 @@ public final class Ingestion {
         stats.put("daDocuments", scored.docs().size());
         stats.put("daStats", scored.stats().toMap());
         stats.put("trimProposals", base.proposals().size());
-        return new Result(model, compositeRows, assignments, execRows, scored.docs(), excluded, checkRows, stats);
+        return new Result(model, compositeRows, assignments, execRows, scored.docs(), excluded, checkRows, eccAccounts, stats);
     }
 
     /** Unused-set guard to keep imports explicit. */

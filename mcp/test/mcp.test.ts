@@ -13,6 +13,12 @@ import { createMcpServer, startHttp } from '../src/server.js'
 import { SuiteClient } from '../src/suiteClient.js'
 
 const fx = JSON.parse(readFileSync(new URL('../../tests/fixtures/report-sources.json', import.meta.url), 'utf8'))
+// v1.7: GET /api/ecc/1 payload built from the demo landscape (same fields as the edge / Spring endpoints)
+import { DEMO_EXTRACTION_DATE, generateDemoLandscape } from '../../shared/demo.js'
+import { ingestTables } from '../../shared/ingest.js'
+import { DEFAULT_WEIGHTS } from '../../shared/types.js'
+import { eccDataFromIngest } from '../../tests/helpers/eccData.js'
+const eccData = eccDataFromIngest(ingestTables(generateDemoLandscape().tables, { extractionDate: DEMO_EXTRACTION_DATE, windowMonths: 12, weights: DEFAULT_WEIGHTS }), DEFAULT_WEIGHTS)
 let suiteSrv: Server, suiteUrl = ''
 const hits: { method: string; path: string; auth?: string }[] = []
 let narrativeReply: any = { narrative: null, source: 'unavailable', reason: 'ANTHROPIC_API_KEY is not set on the server' }
@@ -35,6 +41,7 @@ before(async () => {
       const m = /^\/api\/simulations\/scenarios\/(\d+)$/.exec(p); if (m) return fx.scenarios[m[1]] ? send(200, fx.scenarios[m[1]]) : send(404, { error: 'Scenario not found' })
       if (p === '/api/reports/narrative') return send(200, narrativeReply)
       if (p === '/api/snapshots/upload') return send(201, { snapshotId: 9, bytes: raw.length })
+      if (p === '/api/ecc/1') return send(200, eccData)
       send(404, { error: 'Not found ' + p })
     })
   })
@@ -59,7 +66,9 @@ test('lists tools, resources and prompts; read-only mode hides write tools', asy
   const c = await connect()
   const names = (await c.listTools()).tools.map(t => t.name).sort()
   for (const n of ['list_snapshots', 'get_licence_overview', 'list_roles', 'get_role', 'list_users', 'get_user', 'list_da_interfaces', 'list_da_documents', 'get_ruleset', 'list_scenarios', 'get_scenario',
-    'compare_scenarios', 'get_runbook', 'preview_actions', 'run_ai_optimization', 'create_manual_scenario', 'upload_sap_extracts', 'load_demo_landscape', 'get_report_facts', 'generate_client_report']) assert.ok(names.includes(n), n)
+    'compare_scenarios', 'get_runbook', 'preview_actions', 'run_ai_optimization', 'create_manual_scenario', 'upload_sap_extracts', 'load_demo_landscape', 'get_report_facts', 'generate_client_report',
+    'get_ecc_transition_assessment', 'generate_ecc_transition_report']) assert.ok(names.includes(n), n)
+  assert.equal(names.length, 22)
   assert.ok((await c.listPrompts()).prompts.some(p => p.name === 'client_report'))
   assert.ok((await c.listResources()).resources.some(r => r.uri === 'rise://snapshots'))
   const ro = (await (await connect(false)).listTools()).tools.map(t => t.name)
@@ -143,4 +152,28 @@ test('Streamable HTTP transport requires the bearer token and rejects foreign or
     assert.equal(parse(r)[0].id, fx.snapshots[0].snapshot_id)
     await client.close()
   } finally { await new Promise<void>(r => http.close(() => r())) }
+})
+
+test('v1.7 ECC tools: AS-IS / TO-BE assessment with parameters, and the transition PDF', async () => {
+  const c = await connect(false)
+  const r: any = await c.callTool({ name: 'get_ecc_transition_assessment', arguments: {} })
+  assert.ok(!r.isError, JSON.stringify(r).slice(0, 400))
+  assert.match(r.content[0].text, /recommended 609 FUE/)
+  const a = parse(r)
+  assert.equal(a.users, undefined); assert.equal(a.userCount, 1200)
+  assert.equal(a.toBe.target, 'RISE')
+  assert.ok(Math.abs(a.toBe.scenarios[1].fue - 686.2) < 1e-3)
+  assert.equal(a.asIs.byType.find((b: any) => b.type === 'PROFESSIONAL').overUse, 35)
+  const on: any = await c.callTool({ name: 'get_ecc_transition_assessment', arguments: { target: 'S4HANA_ONPREM', basis: 'AUTHORIZATION', bufferPct: 0, includeUsers: true,
+    prices: { eccUserPrice: { PROFESSIONAL: 3000 }, s4FuePrice: 3500, conversionCreditPct: 70 } } })
+  const b = parse(on)
+  assert.equal(b.toBe.recommended.contractFue, 687)
+  assert.equal(b.commercial.targetLicenceValue, 687 * 3500)
+  assert.equal(on.content.at(-1).text.split('\n').length, 1201, 'per-user CSV appended')
+  const pdf: any = await c.callTool({ name: 'generate_ecc_transition_report', arguments: { clientName: 'ACME', target: 'RISE' } })
+  assert.ok(!pdf.isError, JSON.stringify(pdf).slice(0, 400))
+  const meta = JSON.parse(pdf.content[0].text)
+  assert.ok(existsSync(meta.file)); assert.equal(meta.headline.recommendedFue, 609)
+  const doc = await PDFLib.PDFDocument.load(Buffer.from(pdf.content.find((x: any) => x.type === 'resource').resource.blob, 'base64'))
+  assert.ok(doc.getPageCount() >= 5)
 })

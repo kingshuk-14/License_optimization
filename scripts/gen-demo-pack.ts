@@ -41,7 +41,10 @@ const golden = {
     assignments: r.stats.assignments, execRows: r.stats.execRows, daDocuments: r.stats.daDocuments, trimProposals: r.stats.trimProposals, daStats: r.stats.daStats },
   fue: { assigned: sum(x => x.assignedWeight), active: sum(x => x.activeWeight), dormant: u.filter(x => x.dormant).length },
   daNet: Math.round(r.daDocs.reduce((s, d) => s + d.weightedUnits, 0) * 100) / 100,
-  ai, balancedTarget150: { actions: target.actions.length, fueSaved: target.impact.fueSaved }
+  ai, balancedTarget150: { actions: target.actions.length, fueSaved: target.impact.fueSaved },
+  // v1.7: ECC accounts (USR02 + USR06) per status and licence type, and the ECC stats block
+  ecc: { stats: r.stats.ecc, accountsByStatusAndType: Object.fromEntries([...r.eccAccounts.reduce((m, a) => m.set(`${a.status}|${a.licType}`, (m.get(`${a.status}|${a.licType}`) ?? 0) + 1), new Map<string, number>())].sort((a, b) => a[0].localeCompare(b[0]))),
+    linkedAccounts: r.eccAccounts.filter(a => a.userId != null).length, entitlements: (r.stats.eccEntitlements ?? []).length }
 }
 mkdirSync('backend/src/test/resources/parity', { recursive: true })
 writeFileSync('backend/src/test/resources/parity/demo-parity.json', JSON.stringify(golden, null, 2))

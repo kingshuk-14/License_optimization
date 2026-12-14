@@ -1,6 +1,6 @@
 {
   "name": "rise-license-suite-mcp",
-  "version": "1.5.0",
+  "version": "1.7.0",
   "private": true,
   "type": "module",
   "description": "MCP server for the RISE & S/4HANA License Optimization Suite (Claude, SAP Joule/BTP agents and other MCP clients)",

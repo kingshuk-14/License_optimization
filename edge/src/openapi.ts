@@ -51,5 +51,6 @@ export const openApiSpec = {
     '/api/simulations/scenarios/{id}/runbook': { get: op('Simulation', 'PFCG / SU10 runbook (md|csv)', [p('id'), p('format', 'query')]) },
     '/api/reports/config': { get: op('Reports', 'AI narrative availability (provider, model; never the key)') },
     '/api/reports/narrative': { post: op('Reports', 'AI-written narrative for a client report (Claude). Returns narrative=null with a reason when no API key is configured; the client then uses the deterministic writer.', [], obj({ facts: 'object' })) },
+    '/api/ecc/{snapshotId}': { get: op('ECC transition', 'ECC licence AS-IS data (v1.7): consolidated users with FUE tiers, every SAP account with its USR06 licence type, technical users, Digital Access per document type and ECC entitlements. The AS-IS / TO-BE assessment is computed from it by shared/ecc.ts.', [p('snapshotId')]) },
   }
 }

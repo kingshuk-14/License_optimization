@@ -75,6 +75,13 @@ public class SnapshotRepository {
                     ps.setLong(1, snapshotId); ps.setLong(2, tenantId); ps.setString(3, e.userName()); ps.setString(4, e.sid()); ps.setString(5, e.userType());
                     ps.setString(6, e.reason()); date(ps, 7, e.lastLogon());
                 });
+        db.batch("INSERT INTO ecc_user_accounts (snapshot_id, tenant_id, consolidated_user_id, user_name, sap_sid, user_type, lic_type, account_status, last_logon_date) VALUES (?,?,?,?,?,?,?,?,?)",
+                r.eccAccounts(), (ps, a) -> {
+                    ps.setLong(1, snapshotId); ps.setLong(2, tenantId);
+                    if (a.userId() == null) ps.setNull(3, java.sql.Types.BIGINT); else ps.setLong(3, a.userId());
+                    ps.setString(4, a.userName()); ps.setString(5, a.sid()); ps.setString(6, a.userType()); ps.setString(7, a.licType()); ps.setString(8, a.status());
+                    date(ps, 9, a.lastLogon());
+                });
         List<AuthRow> rows = new ArrayList<>();
         for (List<AuthRow> rr : m.roleRows.values()) rows.addAll(rr);
         rows.addAll(r.compositeRows());

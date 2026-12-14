@@ -1205,5 +1205,127 @@
    "pid": "BWEXT",
    "origin": "INTERNAL_BATCH"
   }
+ ],
+ "eccLicenses": [
+  {
+   "KIND": "USER",
+   "CODE": "CA",
+   "NAME": "SAP Application Developer",
+   "METRIC": "Named users",
+   "LICENSED_QTY": "60",
+   "MEASURED_QTY": "",
+   "S4_TARGET": "",
+   "STATUS": "",
+   "UNIT_PRICE": "",
+   "NOTES": "Demo entitlement"
+  },
+  {
+   "KIND": "USER",
+   "CODE": "CB",
+   "NAME": "SAP Application Professional",
+   "METRIC": "Named users",
+   "LICENSED_QTY": "820",
+   "MEASURED_QTY": "",
+   "S4_TARGET": "",
+   "STATUS": "",
+   "UNIT_PRICE": "",
+   "NOTES": "Demo entitlement"
+  },
+  {
+   "KIND": "USER",
+   "CODE": "CC",
+   "NAME": "SAP Application Limited Professional",
+   "METRIC": "Named users",
+   "LICENSED_QTY": "300",
+   "MEASURED_QTY": "",
+   "S4_TARGET": "",
+   "STATUS": "",
+   "UNIT_PRICE": "",
+   "NOTES": "Demo entitlement"
+  },
+  {
+   "KIND": "USER",
+   "CODE": "CD",
+   "NAME": "SAP Employee (ESS)",
+   "METRIC": "Named users",
+   "LICENSED_QTY": "600",
+   "MEASURED_QTY": "",
+   "S4_TARGET": "",
+   "STATUS": "",
+   "UNIT_PRICE": "",
+   "NOTES": "Demo entitlement"
+  },
+  {
+   "KIND": "ENGINE",
+   "CODE": "HR_PAYROLL",
+   "NAME": "SAP Payroll Processing",
+   "METRIC": "Employee master records",
+   "LICENSED_QTY": "2500",
+   "MEASURED_QTY": "2214",
+   "S4_TARGET": "SAP S/4HANA HCM compatibility scope or SAP SuccessFactors Employee Central Payroll",
+   "STATUS": "REVIEW",
+   "UNIT_PRICE": "",
+   "NOTES": "Demo assumption: HCM roadmap decision pending"
+  },
+  {
+   "KIND": "ENGINE",
+   "CODE": "TRM",
+   "NAME": "SAP Treasury and Risk Management",
+   "METRIC": "Revenue (EUR m)",
+   "LICENSED_QTY": "2000",
+   "MEASURED_QTY": "1850",
+   "S4_TARGET": "SAP S/4HANA Treasury and Risk Management",
+   "STATUS": "CONVERT",
+   "UNIT_PRICE": "",
+   "NOTES": "Demo assumption"
+  },
+  {
+   "KIND": "ENGINE",
+   "CODE": "BATCH_MGMT",
+   "NAME": "Batch Management for process industries",
+   "METRIC": "Revenue (EUR m)",
+   "LICENSED_QTY": "2000",
+   "MEASURED_QTY": "1850",
+   "S4_TARGET": "SAP S/4HANA base scope",
+   "STATUS": "INCLUDED",
+   "UNIT_PRICE": "",
+   "NOTES": "Demo assumption: confirm in order form"
+  },
+  {
+   "KIND": "ENGINE",
+   "CODE": "WM",
+   "NAME": "Warehouse Management (LE-WM)",
+   "METRIC": "Warehouse numbers",
+   "LICENSED_QTY": "4",
+   "MEASURED_QTY": "3",
+   "S4_TARGET": "SAP Extended Warehouse Management (embedded)",
+   "STATUS": "REVIEW",
+   "UNIT_PRICE": "",
+   "NOTES": "Demo assumption: basic vs advanced EWM scope"
+  },
+  {
+   "KIND": "ENGINE",
+   "CODE": "BW_RUNTIME",
+   "NAME": "SAP NetWeaver BW runtime",
+   "METRIC": "Users",
+   "LICENSED_QTY": "400",
+   "MEASURED_QTY": "310",
+   "S4_TARGET": "SAP BW/4HANA or SAP Datasphere",
+   "STATUS": "REVIEW",
+   "UNIT_PRICE": "",
+   "NOTES": "Demo assumption"
+  },
+  {
+   "KIND": "ENGINE",
+   "CODE": "SRM",
+   "NAME": "SAP SRM 7.0 (legacy procurement)",
+   "METRIC": "Users",
+   "LICENSED_QTY": "150",
+   "MEASURED_QTY": "0",
+   "S4_TARGET": "Not needed (procurement runs in SAP Ariba)",
+   "STATUS": "RETIRE",
+   "UNIT_PRICE": "",
+   "NOTES": "Demo assumption"
+  }
  ]
 }

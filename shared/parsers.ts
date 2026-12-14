@@ -10,12 +10,15 @@ export const KNOWN_TABLES = [
   'USR02', 'USR06', 'USER_ADDR', 'AGR_DEFINE', 'AGR_AGRS', 'AGR_USERS', 'AGR_1251', 'AGR_1252', 'USOBT_C', 'TSTCA', 'SUSG', 'ST03N',
   'STAD', 'VBAK', 'VBRK', 'VBFA', 'EKKO', 'RBKP', 'BKPF', 'MKPF', 'AUFK', 'QALS', 'QMEL', 'CATSDB', 'CDHDR', 'EDIDC',
   'SAP_PASSPORT', 'INTERFACE_REGISTRY',
+  // v1.7: ECC entitlements (purchased named users per licence type and engines), see USER_MANUAL ECC chapter
+  'ECC_LICENSES',
   // SAM4U extractor add-on: SE16N export of /SAM4U/BEXDUSE (active usage, MONI + STAD)
   'BEXDUSE'
 ]
 
 const HEADER_SIGNATURES: [string, string[]][] = [
   ['BEXDUSE', ['BNAME', 'PROGRAM_NAME', 'LASTUSEDDATE']],
+  ['ECC_LICENSES', ['KIND', 'CODE', 'LICENSED_QTY']],
   ['AGR_1251', ['AGR_NAME', 'OBJECT', 'FIELD', 'LOW']],
   ['AGR_AGRS', ['AGR_NAME', 'CHILD_AGR']],
   ['AGR_USERS', ['AGR_NAME', 'UNAME']],

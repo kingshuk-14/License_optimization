@@ -20,6 +20,8 @@ export interface IngestOptions { extractionDate: string; windowMonths: number; w
 export interface Assignment { userId: number; sid: string; roleName: string; validFrom: string; validTo: string }
 export interface ExecRow { userId: number; sid: string; entry: string; entryType: string; count: number; lastUsed: string }
 export interface ExcludedAccount { userName: string; sid: string; userType: string; reason: string; lastLogon: string | null }
+/** v1.7: every USR02 account with its USR06 licence type (ECC AS-IS assessment). */
+export interface EccAccountRow { userId: number | null; userName: string; sid: string; userType: string; licType: string; status: string; lastLogon: string | null }
 
 export interface IngestResult {
   model: SnapshotModel
@@ -29,6 +31,7 @@ export interface IngestResult {
   daDocs: DaDocument[]
   excluded: ExcludedAccount[]
   checkRows: { entryType: string; entryId: string; authObject: string; authField: string; value: string }[]
+  eccAccounts: EccAccountRow[]
   stats: Record<string, any>
 }
 
@@ -106,6 +109,16 @@ export function ingestTables(T: Tables, opt: IngestOptions): IngestResult {
   let uid = 1, iid = 1
   const stats: Record<string, any> = { usr02Rows: tbl('USR02').length, sids: [] as string[] }
   const sids = new Set<string>()
+  // v1.7: USR06 licence type per SID|BNAME and the account list for the ECC assessment
+  const licType = new Map<string, string>()
+  for (const r of tbl('USR06')) { const k = (up(r.SID) || 'PRD') + '|' + up(r.BNAME); const v = (r.LIC_TYPE ?? '').trim().toUpperCase(); if (v && !licType.has(k)) licType.set(k, v) }
+  const accts: (EccAccountRow & { key: string | null })[] = []
+  const acctSeen = new Set<string>()
+  const acct = (sid: string, bname: string, ustyp: string, status: string, key: string | null, lastLogon: string | null) => {
+    if (acctSeen.has(sid + '|' + bname)) return
+    acctSeen.add(sid + '|' + bname)
+    accts.push({ userId: null, key, userName: bname, sid, userType: ustyp, licType: licType.get(sid + '|' + bname) ?? '', status, lastLogon })
+  }
 
   for (const r of tbl('USR02')) {
     const sid = up(r.SID) || 'PRD'
@@ -117,10 +130,10 @@ export function ingestTables(T: Tables, opt: IngestOptions): IngestResult {
     const validFrom = iso(r.GLTGV)
     const lastLogon = iso(r.TRDAT)
     if (ustyp === 'A' || ustyp === 'L') {
-      if (uflag > 0) { excluded.push({ userName: bname, sid, userType: ustyp, reason: `LOCKED (UFLAG=${uflag})`, lastLogon }); continue }
-      if (validTo && validTo < asOf) { excluded.push({ userName: bname, sid, userType: ustyp, reason: `EXPIRED (GLTGB=${validTo})`, lastLogon }); continue }
-      if (validFrom && validFrom > asOf) { excluded.push({ userName: bname, sid, userType: ustyp, reason: 'NOT_YET_VALID', lastLogon }); continue }
-      if (ustyp === 'L') { excluded.push({ userName: bname, sid, userType: ustyp, reason: 'REFERENCE_USER', lastLogon }); continue }
+      if (uflag > 0) { excluded.push({ userName: bname, sid, userType: ustyp, reason: `LOCKED (UFLAG=${uflag})`, lastLogon }); acct(sid, bname, ustyp, 'LOCKED', null, lastLogon); continue }
+      if (validTo && validTo < asOf) { excluded.push({ userName: bname, sid, userType: ustyp, reason: `EXPIRED (GLTGB=${validTo})`, lastLogon }); acct(sid, bname, ustyp, 'EXPIRED', null, lastLogon); continue }
+      if (validFrom && validFrom > asOf) { excluded.push({ userName: bname, sid, userType: ustyp, reason: 'NOT_YET_VALID', lastLogon }); acct(sid, bname, ustyp, 'NOT_YET_VALID', null, lastLogon); continue }
+      if (ustyp === 'L') { excluded.push({ userName: bname, sid, userType: ustyp, reason: 'REFERENCE_USER', lastLogon }); acct(sid, bname, ustyp, 'REFERENCE_USER', null, lastLogon); continue }
       const a = addr.get(bname)
       const key = up(a?.SMTP_ADDR) || bname
       let u = users.get(key)
@@ -135,7 +148,9 @@ export function ingestTables(T: Tables, opt: IngestOptions): IngestResult {
       if (!u.sids.includes(sid)) u.sids.push(sid)
       if (lastLogon && (!u.lastLogon || lastLogon > u.lastLogon)) u.lastLogon = lastLogon
       sidUserToKey.set(sid + '|' + bname, key)
+      acct(sid, bname, ustyp, 'ACTIVE', key, lastLogon)
     } else if (ustyp === 'B' || ustyp === 'C' || ustyp === 'S') {
+      acct(sid, bname, ustyp, 'TECHNICAL', null, lastLogon)
       if (uflag > 0) { excluded.push({ userName: bname, sid, userType: ustyp, reason: `LOCKED (UFLAG=${uflag})`, lastLogon }); continue }
       if (ifaceSeen.has(sid + '|' + bname)) continue
       ifaceSeen.add(sid + '|' + bname)
@@ -148,6 +163,15 @@ export function ingestTables(T: Tables, opt: IngestOptions): IngestResult {
     }
   }
   stats.sids = [...sids].sort()
+  const eccAccounts: EccAccountRow[] = accts.map(({ key, ...a }) => ({ ...a, userId: key ? users.get(key)!.id : null }))
+  const eccEntitlements = tbl('ECC_LICENSES').map(r => {
+    const num = (v: string | undefined) => { const t = (v ?? '').trim().replace(/,/g, ''); return t === '' || isNaN(Number(t)) ? null : Number(t) }
+    const kind = up(r.KIND) === 'ENGINE' ? 'ENGINE' : 'USER'
+    return { kind, code: up(r.CODE), name: (r.NAME ?? '').trim(), metric: (r.METRIC ?? (kind === 'USER' ? 'Named users' : '')).trim(), licensedQty: num(r.LICENSED_QTY), measuredQty: num(r.MEASURED_QTY),
+      s4Target: (r.S4_TARGET ?? '').trim(), status: up(r.STATUS), unitPrice: num(r.UNIT_PRICE), notes: (r.NOTES ?? '').trim() }
+  }).filter(e => e.code || e.name)
+  stats.ecc = { usr06Rows: tbl('USR06').length, accounts: eccAccounts.length, accountsWithLicType: eccAccounts.filter(a => a.licType).length, entitlements: eccEntitlements.length }
+  if (eccEntitlements.length) stats.eccEntitlements = eccEntitlements
 
   // ------------------------------------------------------------------ roles
   const defs = new Map<string, Row>()
@@ -375,7 +399,7 @@ export function ingestTables(T: Tables, opt: IngestOptions): IngestResult {
   })
   // persist trimmed tier for waterfall
   ;(model as any).trimmed = base.perUser
-  return { model, compositeRows, assignments, execRows, daDocs: scored.docs, excluded, checkRows, stats }
+  return { model, compositeRows, assignments, execRows, daDocs: scored.docs, excluded, checkRows, eccAccounts, stats }
 }
 
 export type { ExecEntry, Tier }

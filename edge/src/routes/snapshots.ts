@@ -84,7 +84,7 @@ r.delete('/snapshots/:id', requireRole('ADMIN', 'ANALYST'), async c => {
   const id = Number(c.req.param('id'))
   const s = await first(c.env.DB, 'SELECT 1 FROM sap_snapshots WHERE snapshot_id = ? AND tenant_id = ?', id, p.tid)
   if (!s) throw new HTTPException(404, { message: 'Snapshot not found' })
-  const tables = ['simulation_actions', 'simulation_scenarios', 'digital_access_consumption', 'sap_interface_registry', 'user_execution_logs', 'sap_auth_check_defaults', 'user_role_assignments', 'role_authorizations', 'sap_excluded_accounts', 'sap_consolidated_users', 'sap_roles']
+  const tables = ['simulation_actions', 'simulation_scenarios', 'digital_access_consumption', 'sap_interface_registry', 'user_execution_logs', 'sap_auth_check_defaults', 'user_role_assignments', 'role_authorizations', 'sap_excluded_accounts', 'ecc_user_accounts', 'sap_consolidated_users', 'sap_roles']
   const stmts = tables.map(t => t === 'simulation_actions'
     ? c.env.DB.prepare('DELETE FROM simulation_actions WHERE scenario_id IN (SELECT scenario_id FROM simulation_scenarios WHERE snapshot_id = ?)').bind(id)
     : c.env.DB.prepare(`DELETE FROM ${t} WHERE snapshot_id = ?`).bind(id))
